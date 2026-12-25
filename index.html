@@ -14,8 +14,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d1d1b'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='20' fill='%23ffc917' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@600&family=Overpass:wght@400;600;800&display=swap">
+<link rel="preload" href="/fonts/overpass-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/overpass-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/overpass-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/overpass-mono-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Overpass';font-weight:400;font-display:swap;src:url(/fonts/overpass-400.woff2) format('woff2')}
+@font-face{font-family:'Overpass';font-weight:600;font-display:swap;src:url(/fonts/overpass-600.woff2) format('woff2')}
+@font-face{font-family:'Overpass';font-weight:800;font-display:swap;src:url(/fonts/overpass-800.woff2) format('woff2')}
+@font-face{font-family:'Overpass Mono';font-weight:600;font-display:swap;src:url(/fonts/overpass-mono-600.woff2) format('woff2')}
 /* Airport wayfinding: sign yellow, sign black, warm paper. One fixed palette, like real signage. */
 :root{color-scheme:light;--y:#ffc917;--k:#1d1d1b;--p:#f6f3ea;--m:#5c594f;--line:#cfcabb;--sky:#a9d3e6;--gut:max(5vw,16px,(100vw - 1180px)/2)}
 *{box-sizing:border-box;min-width:0}
@@ -36,11 +43,88 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .sign{display:flex;align-items:center;gap:18px;margin-bottom:14px}
 .sign b{flex:none;display:grid;place-items:center;width:clamp(52px,7vw,72px);aspect-ratio:1;background:var(--y);font-size:clamp(34px,5vw,50px);line-height:1;padding-top:.12em}
 .lead{max-width:58ch;color:var(--m);margin-bottom:26px}.sign+div{margin-top:30px}
-input[type=range]{width:100%;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:grab}
-input[type=range]::-webkit-slider-runnable-track{height:4px;background:currentColor}
-input[type=range]::-moz-range-track{height:4px;background:currentColor}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;background:var(--y);border:3px solid var(--k);border-radius:3px}
-input[type=range]::-moz-range-thumb{width:24px;height:24px;background:var(--y);border:3px solid var(--k);border-radius:3px}
+header{position:sticky;top:0;z-index:9;background:var(--k);color:var(--p)}
+header .in{display:flex;align-items:center;gap:8px;min-height:60px;padding:0 var(--gut);max-width:none}
+header a,header button{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none;background:none;border:0;font-weight:600}
+header a:hover,header button:hover{color:var(--y)}
+#home{padding-left:0;margin-right:auto;font-weight:800;font-size:19px}
+header a,header button{white-space:nowrap}@media(max-width:350px){#home{font-size:17px}header .in{gap:2px}}nav{display:flex}nav a[aria-current]{box-shadow:inset 0 -3px var(--y)}nav b{color:var(--y);margin-right:7px}
+#menu{display:none}
+#lang{border-left:1px solid #55534c;padding-left:16px;border-radius:0}
+@media(max-width:860px){#menu{display:inline-flex}nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--k);flex-direction:column;padding:4px max(5vw,16px) 14px;border-top:1px solid #55534c}nav.on{display:flex}nav a[aria-current]{box-shadow:none;color:var(--y)}nav a{padding:6px 0;min-height:48px;font-size:19px}}
+.hero{background:var(--y);padding-block:clamp(36px,5vw,72px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+h1{font-size:clamp(44px,6.4vw,78px);margin-bottom:18px}
+.hero p{font-size:19px;max-width:40ch;margin-bottom:24px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn:hover{background:var(--p)}.hero .btn.o:hover{background:var(--k)}
+.board{container-type:inline-size;contain:content;background:var(--k);color:var(--p);padding:clamp(12px,2vw,22px);border-radius:4px}
+.board>div{--c:calc(100cqi/25.4)}
+.bh{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:clamp(18px,5cqi,26px);padding-bottom:12px}
+.bh time{font-family:"Overpass Mono",monospace;font-weight:600;color:var(--y)}
+.row{display:flex;justify-content:space-between;padding:9px 0;min-height:48px;align-items:center;border-top:1px solid #3d3c37;text-decoration:none}
+.row:hover .f i{background:#45433c}
+.f{display:flex;gap:1px;font:600 calc(var(--c)*.86)/1 "Overpass Mono",monospace}
+.f i{contain:strict;font-style:normal;width:calc(var(--c) - 1px);height:calc(var(--c)*1.5);display:grid;place-items:center;padding-top:.12em;background:linear-gradient(#302f2b 49%,#11110f 49% 52%,#2a2925 52%);border-radius:2px}
+.f.r{color:var(--y)}
+@container(max-width:430px){.board>div{--c:calc(100cqi/13.5)}.row{padding:7px 0}.row .r{display:none}}
+@media(max-width:480px){.hero .btn{padding-inline:15px}.hero .acts{gap:8px}}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero p{max-width:52ch}}
+.apron{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#8b8a84;border-top:22px solid var(--k);border-radius:4px;overflow:clip}
+.apron button{position:relative;border:0;background:none;padding:0 0 14px;border-right:2px dashed #d3cfc0;display:grid;justify-items:center;font-weight:800}
+.apron button:last-child{border-right:0}.apron button:hover{background:#7e7d77}.apron button:focus-visible{outline-offset:-4px}
+.apron em{font-style:normal;background:var(--y);padding:7px 12px 3px;font-size:20px;line-height:1.2}
+.apron svg{width:min(90%,170px);height:clamp(130px,19vw,210px);overflow:visible;will-change:transform;transition:transform .5s cubic-bezier(.3,0,.2,1)}
+.apron [aria-pressed=true] svg{transform:translateY(20px)}.apron [aria-pressed=true] .bd{fill:var(--y)}
+.apron .bd{fill:var(--p)}
+.apron span{background:var(--k);color:var(--p);padding:6px 9px 3px;font-size:clamp(13px,1.7vw,17px);z-index:1}
+.apron [aria-pressed=true] span{background:var(--y);color:var(--k)}
+.info{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:28px clamp(28px,6vw,80px);padding-top:32px;min-height:250px;align-content:start}
+.info h3{font-size:clamp(28px,4vw,40px);margin-bottom:14px}.info p{margin-bottom:14px;max-width:60ch}.info .acts{margin-top:22px}
+.info dt{color:var(--m);font-size:15px}.info dd{font-weight:600;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}.info dd:last-child{border:0;margin:0;padding:0}
+@media(max-width:900px){.apron [aria-pressed=true] svg{transform:translateY(9px)}}
+@media(max-width:620px){.apron{grid-template-columns:repeat(6,minmax(0,1fr))}.apron button{grid-column:span 2}.apron button:nth-child(n+4){grid-column:span 3}.apron button:nth-child(3){border-right:0}.apron [aria-pressed=true] svg{transform:translateY(8px)}.info .acts .btn{width:100%}.apron button:nth-child(n+4){border-top:12px solid var(--k)}.apron span{width:calc(100% - 8px);padding-inline:1px;letter-spacing:-.03em}}
+@media(max-width:700px){.info{grid-template-columns:minmax(0,1fr)}}
+#route{background:var(--sky)}#route .lead{color:#2b434d}
+.edu{background:var(--p);margin-bottom:18px;padding:clamp(18px,2.4vw,28px);display:grid;border-radius:4px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}.edu>div{display:flex;flex-direction:column;justify-content:space-between;gap:28px}.edu>dl{border-left:1px solid var(--line);padding-left:48px}.edu h3{font-size:clamp(23px,2.6vw,30px);margin-bottom:8px}.gpa b{display:block;font-size:clamp(54px,7vw,88px);font-weight:800;line-height:.95;letter-spacing:-.02em}.gpa span{font-weight:600}.edu dl{display:grid;gap:12px}.edu dt{font-weight:600;color:var(--m);font-size:16px}
+.when{margin-bottom:12px}.edu p+p{margin-top:8px}
+.when{font-weight:600;color:#3c5561}.edu .when,.exp .when{color:var(--m)}
+.exp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.exp>li{border-radius:4px;background:var(--p);padding:clamp(18px,2.4vw,28px);display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 18px;align-content:start}
+
+.tile{width:64px;height:64px;background:var(--y);display:grid;place-items:center;border-radius:3px;overflow:hidden}.tile .ic{width:42px;height:42px}.tile img{width:52px;height:52px;display:block;border-radius:50%}
+.exp h3{font-size:22px;margin-bottom:5px}.exp h3+p{font-weight:600}.exp .bul{grid-column:1/-1;margin-top:12px;display:grid;gap:8px}.exp .bul li{padding-left:18px;position:relative}.exp .bul li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:var(--k)}
+.exp .logos{grid-column:1/-1}
+@media(max-width:860px){.exp,.edu{grid-template-columns:minmax(0,1fr)}.edu>dl{border-left:0;border-top:1px solid var(--line);padding:24px 0 0}}
+@media(max-width:480px){.exp>li{grid-template-columns:52px minmax(0,1fr);column-gap:14px}.exp .tile{width:52px;height:52px}.exp .tile .ic{width:34px;height:34px}.exp .tile img{width:42px;height:42px}}
+.scr{background:var(--k);padding:clamp(12px,2vw,22px);border-radius:4px}
+.xr{background:#edf4f5;padding:clamp(14px,3vw,36px);display:grid;gap:26px 24px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.case{position:relative;border:4px solid #2a6f97;border-radius:6px;padding:16px;margin-top:22px;background:#d3e6ee}.case:last-child{grid-column:1/-1}
+.case::before{content:"";position:absolute;left:50%;top:-26px;width:100px;height:22px;margin-left:-50px;border:4px solid #2a6f97;border-bottom:0;border-radius:6px 6px 0 0}
+.case h3{font-size:20px;margin-bottom:12px}.case div{display:grid;grid-template-columns:repeat(var(--n),auto);gap:10px}
+.case button{display:flex;align-items:center;gap:10px;min-height:54px;padding:11px 14px 9px;font-weight:600;border-radius:3px;background:var(--p);color:#0c3348;border:2px solid #2a6f97;white-space:nowrap}
+.case button .ic{margin-top:-3px}.case button:hover{background:#fff3c4}.case button[aria-pressed=true]{background:var(--y);color:var(--k);border-color:var(--k)}
+.note{color:var(--p);font-size:18px;padding:18px 4px 0;min-height:52px}.note b{color:var(--y);margin-right:12px}
+@media(max-width:1240px){.case,.case:first-child{grid-column:1/-1}}
+@media(max-width:940px){.case:last-child div{grid-template-columns:repeat(6,minmax(0,1fr))}.case:last-child button{grid-column:span 2}.case:last-child button:nth-child(n+4){grid-column:span 3}}
+@media(max-width:620px){.scr{padding:8px}.xr{padding:10px 10px 14px}.case{padding:12px 10px}.case div,.case:last-child div{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.case button,.case:last-child button,.case:last-child button:nth-child(n+4){grid-column:auto;padding-inline:10px;gap:8px}.case button:last-child:nth-child(odd),.case:last-child button:last-child{grid-column:1/-1}.note{min-height:78px;font-size:17px;padding:16px 8px 10px}}
+@media(max-width:350px){.case div,.case:last-child div{grid-template-columns:minmax(0,1fr)}}
+#contact{background:var(--y);overflow:clip}#contact .lead{color:var(--k)}#contact .sign b{background:var(--k);color:var(--y)}
+.pass::before,.pass::after{content:"";position:absolute;right:257px;width:28px;height:28px;border-radius:50%;background:var(--y);z-index:2}.pass::before{top:-14px}.pass::after{bottom:-14px}
+.pass{display:grid;grid-template-columns:minmax(0,1fr) 270px;position:relative}
+.main,.stub,.under{background:var(--p);border-radius:4px;padding:clamp(18px,3vw,30px)}
+.main dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 20px;margin:22px 0}
+.pass dt{font-size:14px;color:var(--m)}.pass dd{font-weight:800;font-size:clamp(18px,2.6vw,25px);line-height:1.15}
+.main h3{font-size:clamp(28px,4vw,42px)}
+.under{grid-column:2;grid-row:1;background:var(--k);color:var(--p);display:grid;align-content:center;gap:10px;font-weight:600}
+.under strong{font-size:26px;line-height:1.1;color:var(--y)}
+.stub{grid-column:2;grid-row:1;border-left:3px dashed var(--k);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;justify-content:space-between;gap:16px;z-index:1}
+.stub.drag{will-change:transform}.stub.fall{transition:transform .8s cubic-bezier(.5,0,.8,.5),opacity .2s .6s;transform:translate(180px,560px) rotate(38deg)!important;opacity:0;pointer-events:none}
+.bars{height:74px;background:repeating-linear-gradient(90deg,var(--k) 0 3px,#0000 3px 5px,var(--k) 5px 6px,#0000 6px 10px,var(--k) 10px 14px,#0000 14px 17px)}
+.links{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:28px;font-weight:600;font-size:19px}.links a{display:inline-flex;align-items:center;min-height:44px}.links a:hover{text-decoration-thickness:3px}
+@media(max-width:960px){.main dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.pass::before,.pass::after{right:auto;top:auto;bottom:206px}.pass::before{left:-14px}.pass::after{left:auto;right:-14px}.under,.stub{height:220px}.stub .bars{height:56px}.pass{grid-template-columns:minmax(0,1fr)}.under,.stub{grid-column:1;grid-row:2;min-height:220px}.stub{border-left:0;border-top:3px dashed var(--k)}.main dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer{background:var(--k);color:var(--p);padding:26px var(--gut)}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:center}footer a{min-height:44px;display:inline-flex;align-items:center}footer a:hover{color:var(--y)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -64,17 +148,6 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;background:var(--y);b
 <symbol id="i-phone" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M10 6h8l4 11-5 4q4 7 10 10l4-5 11 4v8q0 4-4 4Q6 40 6 10q0-4 4-4z"/></symbol>
 </svg>
 
-<style>
-header{position:sticky;top:0;z-index:9;background:var(--k);color:var(--p)}
-header .in{display:flex;align-items:center;gap:8px;min-height:60px;padding:0 var(--gut);max-width:none}
-header a,header button{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none;background:none;border:0;font-weight:600}
-header a:hover,header button:hover{color:var(--y)}
-#home{padding-left:0;margin-right:auto;font-weight:800;font-size:19px}
-header a,header button{white-space:nowrap}@media(max-width:350px){#home{font-size:17px}header .in{gap:2px}}nav{display:flex}nav a[aria-current]{box-shadow:inset 0 -3px var(--y)}nav b{color:var(--y);margin-right:7px}
-#menu{display:none}
-#lang{border-left:1px solid #55534c;padding-left:16px;border-radius:0}
-@media(max-width:860px){#menu{display:inline-flex}nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--k);flex-direction:column;padding:4px max(5vw,16px) 14px;border-top:1px solid #55534c}nav.on{display:flex}nav a[aria-current]{box-shadow:none;color:var(--y)}nav a{padding:6px 0;min-height:48px;font-size:19px}}
-</style>
 <header id="top"><div class="in">
   <a id="home" href="#top">Abdeck Ahmed</a>
   <nav id="nav">
@@ -88,27 +161,6 @@ header a,header button{white-space:nowrap}@media(max-width:350px){#home{font-siz
 </div></header>
 
 <main>
-<style>
-.hero{background:var(--y);padding-block:clamp(36px,5vw,72px)}
-.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
-h1{font-size:clamp(44px,6.4vw,78px);margin-bottom:18px}
-.hero p{font-size:19px;max-width:40ch;margin-bottom:24px}
-.acts{display:flex;flex-wrap:wrap;gap:12px}
-.hero .btn:hover{background:var(--p)}.hero .btn.o:hover{background:var(--k)}
-.board{container-type:inline-size;background:var(--k);color:var(--p);padding:clamp(12px,2vw,22px);border-radius:4px}
-.board>div{--c:calc(100cqi/25.4)}
-.bh{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:clamp(18px,5cqi,26px);padding-bottom:12px}
-.bh time{font-family:"Overpass Mono",monospace;font-weight:600;color:var(--y)}
-.row{display:flex;justify-content:space-between;padding:9px 0;min-height:48px;align-items:center;border-top:1px solid #3d3c37;text-decoration:none}
-.row:hover .f i{background:#45433c}
-.f{display:flex;gap:1px;font:600 calc(var(--c)*.86)/1 "Overpass Mono",monospace}
-.f i{font-style:normal;width:calc(var(--c) - 1px);height:calc(var(--c)*1.5);display:grid;place-items:center;padding-top:.12em;background:linear-gradient(#302f2b 49%,#11110f 49% 52%,#2a2925 52%);border-radius:2px}
-.f.r{color:var(--y)}
-.hero .tip{max-width:none;margin:0;font-size:15px;color:#bdb8a8;padding-top:12px;border-top:1px solid #3d3c37}
-@container(max-width:430px){.board>div{--c:calc(100cqi/13.5)}.row{padding:7px 0}.row .r{display:none}}
-@media(max-width:480px){.hero .btn{padding-inline:15px}.hero .acts{gap:8px}}
-@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero p{max-width:52ch}}
-</style>
 <section class="band hero"><div class="in">
   <div>
     <h1>Abdeck Ahmed</h1>
@@ -121,51 +173,19 @@ h1{font-size:clamp(44px,6.4vw,78px);margin-bottom:18px}
   </div>
   <div class="board"><div>
     <div class="bh"><span data-fr="Départs">Departures</span><time id="clock"></time></div>
-    <div id="rows"></div>
+    <div id="rows"><a class="row" href="#projects" data-i="0" aria-label="projects, gate A"><span class="f" aria-hidden="true"><i>P</i><i>R</i><i>O</i><i>J</i><i>E</i><i>C</i><i>T</i><i>S</i><i>&nbsp;</i><i>&nbsp;</i></span><span class="f" aria-hidden="true"><i>A</i></span><span class="f r" aria-hidden="true"><i>5</i><i>&nbsp;</i><i>P</i><i>R</i><i>O</i><i>J</i><i>E</i><i>C</i><i>T</i><i>S</i><i>&nbsp;</i><i>&nbsp;</i></span></a><a class="row" href="#route" data-i="1" aria-label="experience, gate B"><span class="f" aria-hidden="true"><i>E</i><i>X</i><i>P</i><i>E</i><i>R</i><i>I</i><i>E</i><i>N</i><i>C</i><i>E</i></span><span class="f" aria-hidden="true"><i>B</i></span><span class="f r" aria-hidden="true"><i>4</i><i>&nbsp;</i><i>R</i><i>O</i><i>L</i><i>E</i><i>S</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i></span></a><a class="row" href="#bags" data-i="2" aria-label="skills, gate C"><span class="f" aria-hidden="true"><i>S</i><i>K</i><i>I</i><i>L</i><i>L</i><i>S</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i></span><span class="f" aria-hidden="true"><i>C</i></span><span class="f r" aria-hidden="true"><i>1</i><i>2</i><i>&nbsp;</i><i>T</i><i>O</i><i>O</i><i>L</i><i>S</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i></span></a><a class="row" href="#contact" data-i="3" aria-label="contact, gate D"><span class="f" aria-hidden="true"><i>C</i><i>O</i><i>N</i><i>T</i><i>A</i><i>C</i><i>T</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i></span><span class="f" aria-hidden="true"><i>D</i></span><span class="f r" aria-hidden="true"><i>S</i><i>U</i><i>M</i><i>M</i><i>E</i><i>R</i><i>&nbsp;</i><i>2</i><i>0</i><i>2</i><i>7</i><i>&nbsp;</i></span></a></div>
 
   </div></div>
 </div></section>
 
 
-<style>
-.apron{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#8b8a84;border-top:22px solid var(--k);border-radius:4px;overflow:clip}
-.apron button{position:relative;border:0;background:none;padding:0 0 14px;border-right:2px dashed #d3cfc0;display:grid;justify-items:center;font-weight:800}
-.apron button:last-child{border-right:0}.apron button:hover{background:#7e7d77}.apron button:focus-visible{outline-offset:-4px}
-.apron em{font-style:normal;background:var(--y);padding:7px 12px 3px;font-size:20px;line-height:1.2}
-.apron svg{width:min(90%,170px);height:clamp(130px,19vw,210px);overflow:visible;transition:transform .7s cubic-bezier(.3,0,.2,1)}
-.apron [aria-pressed=true] svg{transform:translateY(20px)}.apron [aria-pressed=true] .bd{fill:var(--y)}
-.apron .bd{fill:var(--p);transition:fill .3s}.apron .soon .bd{fill:none;stroke:var(--p);stroke-width:2;stroke-dasharray:5 4}.apron .soon .x{display:none}
-.apron [aria-pressed=true].soon .bd{stroke:var(--y);fill:none}
-.apron span{background:var(--k);color:var(--p);padding:6px 9px 3px;font-size:clamp(13px,1.7vw,17px);z-index:1}
-.apron [aria-pressed=true] span{background:var(--y);color:var(--k)}
-.info{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:28px clamp(28px,6vw,80px);padding-top:32px;min-height:250px;align-content:start}
-.info h3{font-size:clamp(28px,4vw,40px);margin-bottom:14px}.info p{margin-bottom:14px;max-width:60ch}.info .acts{margin-top:22px}
-.info dt{color:var(--m);font-size:15px}.info dd{font-weight:600;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}.info dd:last-child{border:0;margin:0;padding:0}
-@media(max-width:900px){.apron [aria-pressed=true] svg{transform:translateY(9px)}}
-@media(max-width:620px){.apron{grid-template-columns:repeat(6,minmax(0,1fr))}.apron button{grid-column:span 2}.apron button:nth-child(n+4){grid-column:span 3}.apron button:nth-child(3){border-right:0}.apron [aria-pressed=true] svg{transform:translateY(8px)}.info .acts .btn{width:100%}.apron button:nth-child(n+4){border-top:12px solid var(--k)}.apron span{width:calc(100% - 8px);padding-inline:1px;letter-spacing:-.03em}}
-@media(max-width:700px){.info{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section class="band" id="projects"><div class="in">
   <div class="sign"><b>A</b><h2 data-fr="Projets">Projects</h2></div>
   <p class="lead" data-fr="Choisis un avion">Select a plane</p>
-  <div class="apron" id="apron"></div>
-  <div class="info" id="info" aria-live="polite"></div>
+  <div class="apron" id="apron"><button data-i="0" class="" aria-pressed="true"><em>A1</em><svg viewBox="-66 -66 132 132" aria-hidden="true"><path d="M0-66V90" stroke="#ffc917" stroke-width="2"></path><path class="x" d="M0-60C7-53 9-42 9-30V-14L60 18V28L9 14 7 40 24 53V60L0 55-24 60V53L-7 40-9 14-60 28V18L-9-14V-30C-9-42-7-53 0-60z" fill="#5f5e59" transform="translate(5 6)"></path><path class="bd" d="M0-60C7-53 9-42 9-30V-14L60 18V28L9 14 7 40 24 53V60L0 55-24 60V53L-7 40-9 14-60 28V18L-9-14V-30C-9-42-7-53 0-60z"></path><g class="x"><path d="M-5-48Q0-53 5-48L4-44H-4z" fill="#1d1d1b"></path><path d="M0-60C7-53 9-42 9-30V-14L60 18V28L9 14 7 40 24 53V60L0 55z" fill="#000" opacity=".1"></path><path d="M-32-4h7v12h-7zM25-4h7v12h-7z" fill="#1d1d1b"></path></g></svg><span>RingFox</span></button><button data-i="1" class="" aria-pressed="false"><em>A2</em><svg viewBox="-66 -66 132 132" aria-hidden="true"><path d="M0-66V90" stroke="#ffc917" stroke-width="2"></path><path class="x" d="M0-60C7-53 9-42 9-30V-14L60 18V28L9 14 7 40 24 53V60L0 55-24 60V53L-7 40-9 14-60 28V18L-9-14V-30C-9-42-7-53 0-60z" fill="#5f5e59" transform="translate(5 6)"></path><path class="bd" d="M0-60C7-53 9-42 9-30V-14L60 18V28L9 14 7 40 24 53V60L0 55-24 60V53L-7 40-9 14-60 28V18L-9-14V-30C-9-42-7-53 0-60z"></path><g class="x"><path d="M-5-48Q0-53 5-48L4-44H-4z" fill="#1d1d1b"></path><path d="M0-60C7-53 9-42 9-30V-14L60 18V28L9 14 7 40 24 53V60L0 55z" fill="#000" opacity=".1"></path><path d="M-32-4h7v12h-7zM25-4h7v12h-7z" fill="#1d1d1b"></path></g></svg><span>Sneaker tracker</span></button><button data-i="2" class="" aria-pressed="false"><em>A3</em><svg viewBox="-66 -66 132 132" aria-hidden="true"><path d="M0-66V90" stroke="#ffc917" stroke-width="2"></path><path class="x" d="M0-60C7-53 9-42 9-30V-14L60 18V28L9 14 7 40 24 53V60L0 55-24 60V53L-7 40-9 14-60 28V18L-9-14V-30C-9-42-7-53 0-60z" fill="#5f5e59" transform="translate(5 6)"></path><path class="bd" d="M0-60C7-53 9-42 9-30V-14L60 18V28L9 14 7 40 24 53V60L0 55-24 60V53L-7 40-9 14-60 28V18L-9-14V-30C-9-42-7-53 0-60z"></path><g class="x"><path d="M-5-48Q0-53 5-48L4-44H-4z" fill="#1d1d1b"></path><path d="M0-60C7-53 9-42 9-30V-14L60 18V28L9 14 7 40 24 53V60L0 55z" fill="#000" opacity=".1"></path><path d="M-32-4h7v12h-7zM25-4h7v12h-7z" fill="#1d1d1b"></path></g></svg><span>Discord bot</span></button><button data-i="3" class="" aria-pressed="false"><em>A4</em><svg viewBox="-66 -66 132 132" aria-hidden="true"><path d="M0-66V90" stroke="#ffc917" stroke-width="2"></path><path class="x" d="M0-60C7-53 9-42 9-30V-14L60 18V28L9 14 7 40 24 53V60L0 55-24 60V53L-7 40-9 14-60 28V18L-9-14V-30C-9-42-7-53 0-60z" fill="#5f5e59" transform="translate(5 6)"></path><path class="bd" d="M0-60C7-53 9-42 9-30V-14L60 18V28L9 14 7 40 24 53V60L0 55-24 60V53L-7 40-9 14-60 28V18L-9-14V-30C-9-42-7-53 0-60z"></path><g class="x"><path d="M-5-48Q0-53 5-48L4-44H-4z" fill="#1d1d1b"></path><path d="M0-60C7-53 9-42 9-30V-14L60 18V28L9 14 7 40 24 53V60L0 55z" fill="#000" opacity=".1"></path><path d="M-32-4h7v12h-7zM25-4h7v12h-7z" fill="#1d1d1b"></path></g></svg><span>Sudoku solver</span></button><button data-i="4" class="" aria-pressed="false"><em>A5</em><svg viewBox="-66 -66 132 132" aria-hidden="true"><path d="M0-66V90" stroke="#ffc917" stroke-width="2"></path><path class="x" d="M0-60C7-53 9-42 9-30V-14L60 18V28L9 14 7 40 24 53V60L0 55-24 60V53L-7 40-9 14-60 28V18L-9-14V-30C-9-42-7-53 0-60z" fill="#5f5e59" transform="translate(5 6)"></path><path class="bd" d="M0-60C7-53 9-42 9-30V-14L60 18V28L9 14 7 40 24 53V60L0 55-24 60V53L-7 40-9 14-60 28V18L-9-14V-30C-9-42-7-53 0-60z"></path><g class="x"><path d="M-5-48Q0-53 5-48L4-44H-4z" fill="#1d1d1b"></path><path d="M0-60C7-53 9-42 9-30V-14L60 18V28L9 14 7 40 24 53V60L0 55z" fill="#000" opacity=".1"></path><path d="M-32-4h7v12h-7zM25-4h7v12h-7z" fill="#1d1d1b"></path></g></svg><span>uOBoost</span></button></div>
+  <div class="info" id="info" aria-live="polite"><div><h3>AI receptionist for HVAC and plumbing shops</h3><p>Answers missed calls 24/7 in English and French, sends the details to the owner and transfers emergencies.</p><ul class="logos"><li><svg class="ic" aria-hidden="true"><use href="#i-phone"></use></svg>Retell AI</li><li><svg class="ic" aria-hidden="true"><use href="#i-netlify"></use></svg>Netlify</li></ul><div class="acts"><a class="btn " href="https://ringfox.ca">Visit ringfox.ca</a><a class="btn o" href="tel:+12494750526">Demo: (249) 475-0526</a></div></div><dl><dt>When</dt><dd>Nov 2026 to present</dd><dt>Role</dt><dd>Founder</dd></dl></div>
 </div></section>
 
-<style>
-#route{background:var(--sky)}#route .lead{color:#2b434d}
-.edu{background:var(--p);margin-bottom:18px;padding:clamp(18px,2.4vw,28px);display:grid;border-radius:4px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}.edu>div{display:flex;flex-direction:column;justify-content:space-between;gap:28px}.edu>dl{border-left:1px solid var(--line);padding-left:48px}.edu h3{font-size:clamp(23px,2.6vw,30px);margin-bottom:8px}.gpa b{display:block;font-size:clamp(54px,7vw,88px);font-weight:800;line-height:.95;letter-spacing:-.02em}.gpa span{font-weight:600}.edu dl{display:grid;gap:12px}.edu dt{font-weight:600;color:var(--m);font-size:16px}
-.when{margin-bottom:12px}.edu p+p{margin-top:8px}
-.when{font-weight:600;color:#3c5561}.edu .when,.exp .when{color:var(--m)}
-.exp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.exp>li{border-radius:4px;background:var(--p);padding:clamp(18px,2.4vw,28px);display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 18px;align-content:start}
-
-.tile{width:64px;height:64px;background:var(--y);display:grid;place-items:center;border-radius:3px;overflow:hidden}.tile .ic{width:42px;height:42px}.tile img{width:52px;height:52px;display:block;border-radius:50%}
-.exp h3{font-size:22px;margin-bottom:5px}.exp h3+p{font-weight:600}.exp .bul{grid-column:1/-1;margin-top:12px;display:grid;gap:8px}.exp .bul li{padding-left:18px;position:relative}.exp .bul li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:var(--k)}
-.exp .logos{grid-column:1/-1}
-@media(max-width:860px){.exp,.edu{grid-template-columns:minmax(0,1fr)}.edu>dl{border-left:0;border-top:1px solid var(--line);padding:24px 0 0}}
-@media(max-width:480px){.exp>li{grid-template-columns:52px minmax(0,1fr);column-gap:14px}.exp .tile{width:52px;height:52px}.exp .tile .ic{width:34px;height:34px}.exp .tile img{width:42px;height:42px}}
-</style>
 <section class="band" id="route"><div class="in">
   <div class="sign"><b>B</b><h2 data-fr="Parcours">Experience</h2></div>
 
@@ -175,47 +195,15 @@ h1{font-size:clamp(44px,6.4vw,78px);margin-bottom:18px}
     <div><dt data-fr="Maths de 12e année">Grade 12 math</dt><dd data-fr="Fonctions 97 %, Données 96 %, Calcul 95 %">Functions 97%, Data 96%, Calculus 95%</dd></div>
     <div><dt data-fr="À venir">Coming up</dt><dd data-fr="uOttaHack 9, janvier 2027">uOttaHack 9, January 2027</dd></div></dl>
   </div>
-  <ul class="exp" id="exp"></ul>
+  <ul class="exp" id="exp"><li><div class="tile fox"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD/wAARCACgAKADAREAAhEBAxEB/9sAQwADAgIDAgIDAwMDBAMDBAUIBQUEBAUKBwcGCAwKDAwLCgsLDQ4SEA0OEQ4LCxAWEBETFBUVFQwPFxgWFBgSFBUU/9sAQwEDBAQFBAUJBQUJFA0LDRQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQU/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD9Q6yLCgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoA4/x78YPA/wthWTxd4t0fw6XXekeoXiRSyD/AGEJ3N/wEGgD598Wf8FPfgX4akkSz1TV/ErJx/xKdMcAn0BnMQP1zigdjzu7/wCCvfgFGb7L4H8STDsZpLePP5O1AWHWf/BXr4fuy/a/BHiWFc/MYXt5CPoC65oCx6P4T/4Kb/ArxNJHHdazqnhx34A1bTZMA+haHzFH1JxQKx9BeA/iv4M+KNo9z4R8U6T4jijAMg067SZov99QdyHkcMBQB1dABQAUAFABQAUAFABQAUAFABQAUAeS/Hz9qHwB+zjo32rxZqwOoyoWtdFssS3tz7rHkbV4PzuVXtnPFAH5r/HL/gp18S/iZJNp3g1V8AaK5KA2T+bfyjp805A2ev7tVI/vGgqxxXw2/Yb+Ofx8u21m40e40uC7PmPrXi2d4DMT/Fhg0z5H8QQg+tAXPo/wf/wR8YpHJ4q+I4V/47bR9NyPwlkcf+i6QrnqFj/wSW+D9si/aNc8YXb4+YtfWyqT7AW+QPxphcbqH/BJT4Q3Mb/Zte8YWcpHykXts6g+4Nvk/mKAueWeMf8Agj5cojyeFfiPFM/8FtrGnGMfjLG7f+gUBc+bfiP+xh8c/wBna/XW49IvLiCzPmJr/hO4eYQ46tlAssYH95lUe9Az0n4Ff8FRviF8Pjb6d45t08e6KuF+0SsIdQiX2lA2yY64ddx/vigVj9J/gZ+0h4C/aI0E6j4O1hLi4iUNdaXc4jvLTP8Az0jyeM8blJU9iaBHp9ABQAUAFABQAUAFABQAUAfEH7aP/BQ+x+EEt54L+HUltq/jNd0V5qbYkttLboVA6STD+791T97JBWgdj4d+Bv7MfxQ/bP8AGV7r1xeXA06afdqXi3WS8iF+6x55lcDoikBRgEqMUD2P1F+AH7E/wx/Z9t7a50zR01vxLGAX1/VkWW4D+sQxthHXGwA46s3Wgm575QBzOv8AxH8PeGPEWlaFqOoLBqepsFt4dpPU4UsQMKC3Az1P0NcNbG0KFWFGpK0pbHo0MvxOJozxFKF4w3f9b2WrOmruPOCgAoAKAPnb9oP9hX4ZfH63urubTE8M+KJMsuu6REscjP6zRjCzDpknDccMKAufmB8XvgB8Vv2JfH9hrUdzcWkUU2dL8VaOWEEpx9xv7jEZBifhhu+8vNIrc+/f2MP+Cgel/HX7L4R8bG20Px5gJbzKdltqv/XPP3JfWPoeq/3VYrH2XQIKACgAoAKACgAoA+Gv+CiH7akvwl0+X4b+Cb3y/GF/ADqOowt82mQOOFQjpM4OQeqKQw5ZSENHy5+w1+w3dftB6gnjHxgk9l8P7WbCoCUl1eRT8yI3VYweHcck5VedxQBs/XnQtB03wvo9npOkWFvpmmWcYht7O0iEcUSDoqqOAKYi/QBmeJfENl4T0G+1fUZfJsrOIyyN3OOgHqScADuSKwr1oYenKrUeiOjDYepiq0aFJXlJ2Pz38aeNL/xr4uvfEF1I0d1PL5kYRv8AUqPuKp/2QAPwzX45isVPFV5V5bt/d2+4/fMHg6eDw0cNBaJff3fzPu34UeN4/iF4D0vWQym5ePy7pR/DMvD8dsnkezCv1jL8UsZhoVuvX1W5+IZpgngMXOh03Xo9v8vU66vSPKGySJDG8kjqkaAszMcAAdSTSbSV2NJt2R80/Fj9q82N5LpngtYZvLbbJqsy70YjtEvQj/aPB7Doa+HzDiHkk6eD1t9r/L/M/Rcr4W54qrjrq/2V+r/Rf8A+hfDGoy6v4a0m+n2+ddWkM77RgbmQE4/E19lQm6lKE5btJ/gfA4mmqVedOOybX3Mb4o8LaR410C+0PXtOt9W0i9jMVxZ3cYeORT2IP5g9QQCORW5zn49ftr/sV6n+zLr8fifww9ze+A7u4H2e6yTNpc2crFIw5x/ck74wfmALBSZ9m/8ABPz9tA/HTQ/+EI8X3I/4TvSoN0V3I2DqtuvBf/rqvG8fxD5h/FgE0fZtAgoAKACgAoA8j/am+Pdj+zl8HNX8Vz+XLqZH2TSrSQ/8fF44Plgjuq4Lt/so3fFAH5N/ss/AXXv2yPjldz69e3Nxpcc39qeJNXc/vHDuT5anoJJW3AegDED5cEKP2y0PQ9P8M6NY6TpVnDp+mWMKW9ta26BY4o1GFVQOgAFBJeoAKAPlT9rr4jtd6lbeDrKX9xbbbm+2n70hGUQ/RTu/4EPSvz/iPG801hIPRav16L9T9P4Uy7kg8dUWr0j6dX89vk+58318SfoZ9B/sheOv7K8S33hm5l22+pJ59uGPAnQcgf7yZ/74FfY8OYv2daWGk9Jar1X+a/I+C4swPtaEcXBaw0fo/wDJ/mfVOt65YeG9KuNS1O6js7G3XfJNKcAD+pPQAck9K+/q1YUIOpUdkj8wo0KmIqKlSjeT2R8b/Gj9onUfiIZtJ0oPpvh3dgpnEt0AeDIey/7A/EnjH5rmedVMbelS92H4v1/yP17J+H6WX2rVveqfgvTz8/uPG6+ZPrj9HPABJ8B+Gyep022/9FLX7Vg/92p/4V+R/PeP/wB7q/4pfmzfrsOEyfFnhTSfHXhrUvD+u2MWpaPqMDW91azDKyIw5Hse4I5BAIwRQB+JXx8+Efir9ib9oK2Oj39xCtrMNU8PayvWWHccBuxZeUdTwfTa4yFbn7A/s6/G3S/2g/hLonjLTdkUlzH5V9aK2TaXaACWI98A8qT1VlPegk9KoAKACgAoA/Hr/gpv8b5Pif8AHYeD9OlaXRvCCtZBE5Et6+DO2O5XCR47GNsdaBo/Q79i/wCAEP7PXwN0fSLi3WLxHqKjUdZkI+b7Q6j90T6RrtTHTKsf4jQJnu9ABQBk+LPEMHhPwzqms3IzDY27zlc43kDIUe5OB+Nc+IrRw9GVaW0Vc6sLh5YqvChHeTSPzo1zWbrxDrF7qd7IZbu7maaVz3Zjk49vQV+LVasq1SVSe7dz+gqNGGHpRpU1ZRVkUayNixp9/c6VfW95ZzPbXVu4limjOGRgcgg/WrhOVOSnB2aIqU41YOnNXT0aOh8ZfFDxR4/jhj13V5b6GE7kh2rHGGxjdtUAE+/ua7cTj8TjElXndL+uh5+DyzCYBt4eFm+urf3s5avPPTCgD9IPBEfleC9AT+7p9uP/ACGtftmFVsPTXkvyP55xrviqr/vP82bddRxhQB84ft5fs+x/Hr4E6ktlaCfxToCvqeksi5kcqMywDufMQEAd3WM9qAR8Rf8ABLD45N4I+Ll74A1CcrpPiuPdahj8sd9EpZfpvTep9SsYoGz9bKBBQAUAcx8TvG0Hw2+HPifxXchWh0XTbi/KMcBzHGzBPqxAH40Afjj+w54Aufjz+1rot5rDG+jsrmXxNqksgyZGjcOpYd907xAj0Y0FM/bWgkKAEJCgknAHJJpAfKX7THxysPElk/hLQJvtVsswa9vYz+7kKnIjT+8N2CW6ZUYzX5/nmawrx+q0HdX1fTToj9Q4cySph5fXcSrO3urqr9X206eZ85V8UfoQUAFABQAUAFAH1H+zf8fJr6ex8HeIJELCMQ6dengtgYWJ+xOOFPfGDkkV97kmbubjhK/pF/o/0PzPiLIowUsdhl5yX6r9T6Yr7k/OQoAKAPw6/ak8I3n7M37X2sz6GBaCy1WHxBpBUYVEdhOigf3UfdH/AMApFH7XeEPE1p408J6L4gsDusdWsob+A5zmOWMOv6MKZJr0AFAHyj/wU38Wv4Y/ZQ1m1jlMT63qFppoIOCRv85h+KwMD7ZoBHhX/BH3wbH5PxG8WSR5lLWulwPj7q4eWUfj+5/KgbP0joEFAHyP+0V8fZPEN1c+F/DlyU0mImO8vIm5umHVFI/5Zjv/AHvp1/Os6zd1pPDYd+6t338vT8/Q/VeH8iVCKxeKXvvZPp5+v5eu3z5Xxx96FABQBa03S7zWb2OzsLSa9u5DhILeMu7fQDmtIU51ZKEFdvojOpVhRi51JJJdXoep6B+yz481yJZJbS00hGGR/aFxg/8AfKBiPxFe/RyDG1VdpR9X/lc+Yr8T5dRdoycvRf52Nn/hjrxp/wBBPQv/AAIm/wDjNdP+rWM/mj97/wAjj/1uwP8AJP7l/wDJHmvjf4WeJ/h5NjWtLlggJwl3H+8gf6OOAfY4PtXiYrL8Tg3++jZd+n3n0eCzPCZgv3E7vts/uOWile3lSWJ2jkRgyuhwVI6EHsa89Np3R6bSkrPY+8vgf8U7b4meELZ5LhDrlogjvoOjbhwJAP7rdeOASR2r9byrMI46gm3763X6/M/Ds6yyeW4lpL93LWL/AE9V/wAE9Gr2j58KAPzC/wCCwPg2O18W/DvxXHH+9vrK60ydwO0LpJHn6/aJPyoGj6q/4J2eLZPFn7JPgwzymW5037Tprk9hHO/lj8IzGPwoEz6ToAKAPgz/AIK9Xxj+Dngmz3cS68Ztvrst5B/7P+tA0b3/AASZsFtf2a9Yn2gPc+Jbly3cgW9so/kfzoBn2rQI8Q/ak+J0vg7wtFoeny+XqWrqyvIjYaKAcMR6Fs7QfTd3FfK5/j3hqKo0370/wX/B2+8+z4Zy1YvEPEVV7sPxfT7t/uPjOvzM/XwoAKAPYvg1+zrqPxJiTVdSlfSdAz8sgXMtzg8+WDwB1+Y5GegPOPpcsyWpjl7Wo+WH4v0/zPks34gpZc3RpLmqfgvX/L8j678I+BtD8C6allounQ2caqFaRVHmS+7v1Y/Wv0bDYSjhIclGNvz+bPyfF43EY2bqV5tv8F6LoP8AGVr4gvPDV7D4W1Cw0vXmUfZrrVLR7q3Q7hndGkkZORkAhuCQcHGD1nEfnf8AHr4p/tr/AAe8QPe3clte6CWCx3HhnRYLyxPPG7dE00ef9sj2JoHodP8As+/8FHrzxtqMPhP4w+DPscV8RbDWdPsZWtmYnAW4gYMQD3ZSQD1UDJESjGcXGSumXCUqclODs11R6/8AFv8AZTmill1TwSvnQNlpNJkf5k/65Meo/wBknPoT0HwmY8PtN1MHt/L/AJf5H6RlXFEWlRx+j/m/z/zR4JJaeIvAWqQ3DwajoF+hPlyOjwPkdcE4zXyTjiMJNSacJfNH3KnhcdTcU4zj8mj334a/tdSQrDY+MrYzKBt/tS0X5vrJGOD9Vx/umvrsDxG1aGLX/by/Vf5fcfDZjwonepgXb+6/0f8An959J6B4g07xRpNvqelXcd9YTjMc0R4POCOeQQQQQeRX29GtTxEFUpO6Z+dV6FXDVHSrRtJdD4f/AOCvFgsnwV8GXpUF4fEHkhu4D20xI/8AIY/KtjFGv/wSVvjc/s367AxybfxPcqB6Kba1b+ZagGfbNAgoA+C/+CvVkZPg74Ju8cRa8Ys+m+3kP/slA0b/APwSYv1uv2bNZt9wL23iW5QrnkA29swP6n8jQDPtWgR8EftAeKv+Et+K2tzo5a2tZBZQ57LH8px7F95/GvyPOMR9Yxs5LZaL5f8ABufuWQ4X6rl9OL3l7z+f/AsZHw1+Ger/ABQ18abparHHGA9zdyg+XAnqfUnsO/0BI5sDgauPq+zp/N9EdeY5lRyyj7Wru9l1b/rdn03e+B/hB+zx4S/tTxpc6VHbswjfUfEASQyuf4Y4yDz1O1FJx1Jxmv0jC5Ng8NGzgpPu1f8ADZH5LjM/x+LnzKbguii2vx3Zq+BbT4LfG7Rk1XwlbeGtfsreQb30yJI2ifqFlRQrLkDO1xyO1dUstwU7XpR08rfkccM3zCne1eWvdt/metxRJbxJFEixxooVUQYCgdAB2FekkkrI8ltyd3uPpiCgAoAKACgCpqWk2Os2xt9Qs7e+tycmK5iWRM+uGBFZzpwqrlqRTXnqa06tSjLmpycX3TsfEHjXwTa+NPjbqWheBbaJ7N5VVfI/1EWEUSvkdEDbunHYdRX5ZisLHFZhKhglp5bLv8r/APAP2fB42eDyuGIzBvmt13ersvVr/g9T7I+H/gu0+H3hLT9Cs2Mkdqh3SsMGRySzMfTJJ47DA7V+lYPCxwdCNCHT8+p+RY/GTx+JniJ7v8F0R8Y/8FedQWP4LeDLEsA83iDzgvchLaUE/wDkQfnXacKNb/gkpZG3/Zw16dlwbjxPcMD6qLa1H8w1AM+2qBBQB8of8FOPCT+Jv2UNYu44vNfRNRtNSAAyQN5gYj6LOSfbNAI8L/4I++Mo/K+I3hOR8TZtdUgTPVfnilP4HyfzoGz9I6BH5seJiZ/E+qkAsz3kuAOSSXNfiNfWtP1f5n9E4b3aEPRfkfb/AMNfCmn/AAS+FTzaiyQNbWr6lqtzjOCqF3+oRRgfTPev1jLMEsDho0/tPV+v/A2PxHOMweY4uVX7K0j6f8Hc/FT9pf8AaG179pH4m33iXVZJYdNRmi0rSy+Y7G2z8qgdN5wC7fxN7AAeseMZ3wD+O/iX9nj4iWPivw5OS0ZEd5YO5EN9bk/NFIPQ9QeqkAjpQB+4/wAEPjR4d+Pvw607xh4ZnZ7K6zHNby4EtpOoG+GQDoy5HsQQRkEGgk72gAoAKAMvU/FGjaJJ5eo6vY2EmN2y6uUjOPXDEVz1K9Gk7VJperSOmnhq9ZXpQcvRNnA65+0t4A0OYxf2u2oSL1FjC0i/99cKfwNeRVzzA0nbnv6K/wDwD3aHDmZV1zez5V5u34bnnniD4qeLPju0nh/wHpNzpujTfu7vVrr5Ds7gsMhBjqASxHTuD41bMMVm37jBQcYveT/rT8Wz36GV4PI0sTmM1Ka2iu/p19XZI9h+Fvws0r4WaCLKxUT3kuGu751w87f0Udl7e5JJ+kwGX0svp8kNW933/wCAfJZnmdbM63tKmkVsui/4PdnaV6h45+YP/BYHxlHdeLvh34Vjf97Y2V1qcyA9pnSOPP0+zyfnQNH1V/wTr8JP4T/ZJ8GedGYrjUjc6lICOoknfyz+MYjP40CZ9KUAFAHK/FXwND8TPhn4q8JzlUTWtMuLESOMiNpIyqv/AMBYhvwoA/HP9hn4g3PwJ/az0S11hWsI764l8NanFIcGJpHCKG7DbOkRPsppFM/bamSfA+n+H2t/j5baRdpwviFYnVv4l+0D9CP51+RQo2zNUpfz/qfudSvzZQ60P+fd/wDyU+1PiX4QX4gfDnxT4XaTyV1rSrrTTIf4POiaPP4bs1+un4Yfz0eIvD+oeFNf1LRNWtnstU065ktLq3k+9FKjFXU/Qgigoz6AP0R/4JAT+JB4o+IEMaSnwgbOB5nb7i3u/EYX3MZl3Y/upntQJn6dUCCgD5M+N/7S2p3mrXeh+E7o2On27GGXUIT+9nYcHY38Kg5wRycZzivzzNc8qSm6OFdorS/V+nZH6nkvDlKFOOIxkeaT1UXsvXu/U+ep55LmZ5ZpHllclmd2LMxPUknrXxzbk7t6n30YqKUYqyPo39lT4S6br9vd+KdZtYr6OKY21nbzqGQMAC8hU8H7wAz05Poa+04fy6nWTxNZXs7Jfm/8j894ozWrQlHB0JWbV21v5L/M+p4II7aJYoY0iiUYVEUBQPYCvvklFWR+Yyk5O8ndklUIKAPw4/an8YXv7Sv7XWtxaHi8F5qkXh/R1U5V1RhAjA+jvuf/AIHSKP2t8FeF7XwR4O0Lw7Zf8eekWEFhDxj5Io1RePoopkm1QAUAFAH49/8ABTb4HyfC/wCOy+MNNiaLRvF4a9DxjAivkwJ1yOhYlJM9zI2OlA0fol+xr8fIP2hPgZoutS3Ky+IbFBp+sxk/OLlFAMhHpIu2QdvmI6qaBM5f4veD30P9ovwXr8af6Jq+oWiswHAmSREI/Fdh9+fSvhcywzpZrQrrabj96aX5WP0fKcWq+S4jDPeEZfc03+d/wPpqvuj84PzY/wCCnf7JcrzzfGPwpZmRSqp4js4FyVwAqXYA7Ywr+mFb++aQ0fm3TGfoX/wTO/a38OeBLM/CnxSlroqX961zpmskBEmnk2gwzt2Y7QEc8fwnGFyCZ+oFAipq9nLqGk3trBcG0nngeKOdRkxsykBgPYnP4VnUi5wlGLs2tzWlNU6kZyV0mnbv5HxN4v8A2ZfG/hYSyw2Ka3aJz5unNvfH/XM4bP0Br8uxORYzD3ajzLy/y3P2XCcSYDFWjKXI/wC9/nt+R5VJG0UjI6lHUlWVhggjqCK+faadmfTppq6PqL9jjxmr2mseF53AkRhfWwPVlOFkH4EIf+BGvvOGsUnGeGl6r9f0PzTi7BtSp4uK391/mv1PpevuT85CgD50/bu/aAj+AnwI1SWzu/I8Ua8raZpCo2JFdhiWcdx5aEkH+8Yx3pAfD3/BLD4Fnxx8W734gahAW0jwom21LD5ZL6VSF+uxC7H0LRmmNn62UCCgAoAKAPI/2pfgJY/tGfBzWPCk/lxamB9r0q7kH/HvdoD5Zz2VslG/2XbvigD8n/2U/j3rn7HHxzvLTxDZ3NtpE0/9l+JNKdf3kWxyBKoHV4mLEf3lLAfeBAUfs81toHxD0fR9SRrfV9O8yDVNPu4ZNyFlw8UqMp5H6EEg8GsKtGnW5faK9mmvVbG1HEVcPzezduZNPzT3RvVuc5FdWsN9azW1zDHcW8yGOWGVQyOpGCrA8EEHBBoA/If9u/8AYZuvgjqt1428E2Ut18P7p989vHl30eRj91u5hJPyufu/db+EsDTPjGgZ9ufsqf8ABSvxB8J7Sz8MfEOG68WeFoQI7e/jYNqFkg4C5YgTIOwYhgOjEALSFY90/af/AOCnmg6F4V020+Dt9BreuajH5s2pXVq4j06PkbfLkC7pSR0IKgDJzkUwseGfCD/gqt8SfC+sRJ4+trPxport++eG3js7yIesbRgRnHPysnP95etILH3HpN98KP20PCMmu+EdUhGsRKBJIqCK8tXI4S5h6lcjAPIODtYjNeLmGVUMfG7Vp9/8+59BlmdYnLJJJ80OsX+nZ/0zwCaDxH8EPiCm4fZNX06TcjcmOZDxkdNyMMj8T0I4/N2sRlWK10lH7n/wGfrSlhc6wemsJL5p/o1/Wh9t/C/4lab8UPDMeqWJ8qdMR3VozZaCTHT3B6g9x7ggfqOAx1PH0VUhv1XZn41meXVcsrulU1XR91/W6NzxN4m0vwb4e1HXdbvotN0nT4GuLq7nbCRRqMkn/AcnoK9I8k/Ev9oH4veKP22f2g7aPRLC4niuJhpfh3Rx1jh3H5n7Bm5d2PCjjO1AaCtj9ff2dvgnpf7Pvwk0PwbpuyWS1j82+u1XBu7p8GWU9+TwM9FVR2oJPSqACgAoAKACgD4a/wCCiH7Fcvxa0+X4j+CbLzPGFhABqOnQp82pwIOGQDrMgGAOrqAo5VQQaPl39hz9ue8/Z9vo/B3jF5774f3M3yOAXl0iRj8zovVoiTloxyDll5yGQNH68aDr2m+KNGs9W0e/t9T0u8jE1veWkgkilQ9GVhwRTEX6AIL2yt9Ss57S7giurWeNopoJkDpIjDDKyngggkEHrQB+bf7Vv/BL64+1Xnij4OqjwPumuPCs8m1kPU/ZXbgg/wDPNyMfwschQDufnVq2kX2g6nc6dqdncadqFrIYp7W6iaKWJx1VlYAgj0NAypQAUAeu/sl6/wCLvD/7Q/gdvBMtwus3WpQ2rwwk7Z7dnHnJIOhj2BmbPTbu4KggA/W39qT4b6t441Dwq2haVLfXxM1vNNGvyonyFPMc8KAd+CfU18fn+Cq4qVJ0IXeqf4Wu/vPuuGcxo4KFdYido6NLz1vZdehufDTwFov7N/grWdf8T67bWoMSzajfTSeXbQImcKueScseepJAA9fSynLFl0G5O8pb9v68zyM7zh5rUioxtCN7d9er/wAj8y/21f21tU/aY11PC/hdLqx8BWs4EFrgifVJgcLLKo5xn7kfbqfmwF94+cPsz/gn5+xefgXoY8b+L7Yf8J3qtvtitJF50q3bkx/9dW43n+EfKP4twJn2bQIKACgAoAKACgAoA+G/20v+Cd9p8XLi88a/DiO20rxg+6W90piIrbVG6l1PSOY9yflc8ttOWKHc+I/gV+098T/2MfGN9oNxZXDabFPt1LwlrIeNVfu8eeYnIx8wBDDBIYYpj3P1H+AX7anwx/aCtra30rWY9G8RyAB9A1Z1hud/cRknbMPTYScdQvSgmx7zQAUAeUfGz9lz4bftAWbL4u8OwTajs2RaxafuL6L0xKoywHZX3L7UAfn/APF//gkz4z8Pfab34e6/Z+LLRcsmm6hizvMdlVifKc+5aP6UDueJaX/wT9+Pmp6tFYf8K/ubQvjNxdXdukKD1L+Zj8Bk+1A7n6UfsdfsR6F+zHpratqE8WvePLyLy7nU1TEVqh5MNuDyB0y55bHRR8tBNzW/aB/bm+GPwBt7q1udVTxJ4oiyq6DpEiySq/pM4ysIzjO75sHIU0BY/L74w/tA/FX9trx9YaNFaXFzDLNjS/CujhmhjP8Afb++wGSZH4UbsbVyKCtj74/Yu/4J96b8DWtvGHjkWut+O8B7a3T95baV/uE8PL6v0Xov94gmz7PoEFABQAUAFABQAUAFABQB5T8d/wBmL4f/ALRWj/ZPF2jK99GhS21izxFe23+5Jg5Xn7jBl74zQB+a3x0/4Jh/En4bTTaj4KdfH2iKdyraL5OoRD/ahJw+OBmMknrtFA7nB+AP20vjz+z3qX9jXWs39zHaELJoXi63eby8dF/eYmjA9FZR7UDsfR/hT/gsJcJCkfib4axzS/x3Gk6oY1P0ikjb/wBDoFY9K0n/AIK4fCm6VRqHhnxbYSHqY7e2mQfj54P6UBYZq3/BXL4W2wYad4W8WXzjoZoLaFD+PnMf0oCx5p4t/wCCwl9LC8fhj4b29tL/AA3Gram0y/jFGif+h0BY+a/H/wC2H8dv2iNROjprmpeVdkqmgeFYHhWQHqm2LMkg9nZqBnqHwH/4Jc+P/iA1vqXjy4XwHorEN9ldRNqMq+0YO2LPq53D+4aBXP0o+CH7OfgL9nvQv7O8G6JHaTSKFudTnxLeXeO8kpGSM87RhR2UUCPTKACgAoAKACgAoAKACgAoAKACgAoA5zxn8OfCvxGsPsXinw5pXiG1xgR6nZxzhfddwO0+4waAPnLxf/wTG+BnimaWW00rVvDTyHJ/sfUW2qfZZhIB9AMe1A7nnN3/AMEhPALs32Xxx4khHYTR28mPyRaAuOs/+CQvw/Rl+1+N/Esy5+YQpbxk/QlGxQFz0nwf/wAEy/gX4VmjludF1LxJJHyDrGouVJ9SsXlqfoRj2oFc+ifBnw68K/DmwNl4W8OaV4dtTjdFplnHAH922gbj7nJoA6KgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKAP/Z" width="64" height="64" alt="RingFox logo"></div><div><h3>Founder</h3><p>RingFox</p><p class="when">Nov 2026 to present</p></div><ul class="bul"><li>Built a bilingual AI phone agent for HVAC and plumbing shops</li><li>Run the website, pricing and outreach</li></ul></li><li><div class="tile "><svg class="ic" aria-hidden="true"><use href="#i-shoe"></use></svg></div><div><h3>Founder</h3><p>Sneaker resale business</p><p class="when">Feb 2025 to Jul 2026</p></div><ul class="bul"><li>Sold 150+ pairs on StockX, eBay and Facebook Marketplace</li><li>Tracked profit per pair with my own Python and SQLite tool</li></ul></li><li><div class="tile "><svg class="ic" aria-hidden="true"><use href="#i-book"></use></svg></div><div><h3>Math and Science Tutor</h3><p>Tutor Doctor, Paul-Desmarais</p><p class="when">Oct 2025 to present</p></div><ul class="bul"><li>Raised Grade 7 to 10 students’ marks by 15 to 30%</li><li>Founded my high school’s math tutoring club</li></ul></li><li><div class="tile "><svg class="ic" aria-hidden="true"><use href="#i-robot"></use></svg></div><div><h3>Volunteer Judge</h3><p>World Robot Olympiad Canada, Zone01</p><p class="when">Sept 2025</p></div><ul class="bul"><li>Scored autonomous robots at the national final</li></ul></li></ul>
 </div></section>
 
-<style>
-.scr{background:var(--k);padding:clamp(12px,2vw,22px);border-radius:4px}
-.xr{background:#edf4f5;padding:clamp(14px,3vw,36px);display:grid;gap:26px 24px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
-.case{position:relative;border:4px solid #2a6f97;border-radius:6px;padding:16px;margin-top:22px;background:#d3e6ee}.case:last-child{grid-column:1/-1}
-.case::before{content:"";position:absolute;left:50%;top:-26px;width:100px;height:22px;margin-left:-50px;border:4px solid #2a6f97;border-bottom:0;border-radius:6px 6px 0 0}
-.case h3{font-size:20px;margin-bottom:12px}.case div{display:grid;grid-template-columns:repeat(var(--n),auto);gap:10px}
-.case button{display:flex;align-items:center;gap:10px;min-height:54px;padding:11px 14px 9px;font-weight:600;border-radius:3px;background:var(--p);color:#0c3348;border:2px solid #2a6f97;white-space:nowrap}
-.case button .ic{margin-top:-3px}.case button:hover{background:#fff3c4}.case button[aria-pressed=true]{background:var(--y);color:var(--k);border-color:var(--k)}
-.note{color:var(--p);font-size:18px;padding:18px 4px 0;min-height:52px}.note b{color:var(--y);margin-right:12px}
-@media(max-width:1240px){.case,.case:first-child{grid-column:1/-1}}
-@media(max-width:940px){.case:last-child div{grid-template-columns:repeat(6,minmax(0,1fr))}.case:last-child button{grid-column:span 2}.case:last-child button:nth-child(n+4){grid-column:span 3}}
-@media(max-width:620px){.scr{padding:8px}.xr{padding:10px 10px 14px}.case{padding:12px 10px}.case div,.case:last-child div{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.case button,.case:last-child button,.case:last-child button:nth-child(n+4){grid-column:auto;padding-inline:10px;gap:8px}.case button:last-child:nth-child(odd),.case:last-child button:last-child{grid-column:1/-1}.note{min-height:78px;font-size:17px;padding:16px 8px 10px}}
-@media(max-width:350px){.case div,.case:last-child div{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section class="band" id="bags"><div class="in">
   <div class="sign"><b>C</b><h2 data-fr="Compétences">Skills</h2></div>
   <p class="lead" data-fr="Choisis un outil">Select a tool</p>
-  <div class="scr"><div class="xr" id="xr"></div><p class="note" id="note" aria-live="polite"></p></div>
+  <div class="scr"><div class="xr" id="xr"><div class="case"><h3>Languages</h3><div style="--n:4"><button data-i="0" data-k="0" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-python"></use></svg>Python</button><button data-i="0" data-k="1" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-db"></use></svg>SQL</button><button data-i="0" data-k="2" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-html5"></use></svg>HTML</button><button data-i="0" data-k="3" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-css"></use></svg>CSS</button></div></div><div class="case"><h3>Data</h3><div style="--n:3"><button data-i="1" data-k="0" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-sqlite"></use></svg>SQLite</button><button data-i="1" data-k="1" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-pandas"></use></svg>pandas</button><button data-i="1" data-k="2" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-jupyter"></use></svg>Jupyter</button></div></div><div class="case"><h3>Tools</h3><div style="--n:5"><button data-i="2" data-k="0" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-git"></use></svg>Git</button><button data-i="2" data-k="1" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</button><button data-i="2" data-k="2" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-code"></use></svg>VS Code</button><button data-i="2" data-k="3" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-discord"></use></svg>discord.py</button><button data-i="2" data-k="4" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-phone"></use></svg>Retell AI</button></div></div></div><p class="note" id="note" aria-live="polite"><b>Python</b>Sudoku solver, Discord bot, sneaker tracker</p></div>
 </div></section>
 
-<style>
-#contact{background:var(--y);overflow:clip}#contact .lead{color:var(--k)}#contact .sign b{background:var(--k);color:var(--y)}
-.pass::before,.pass::after{content:"";position:absolute;right:257px;width:28px;height:28px;border-radius:50%;background:var(--y);z-index:2}.pass::before{top:-14px}.pass::after{bottom:-14px}
-.pass{display:grid;grid-template-columns:minmax(0,1fr) 270px;position:relative}
-.main,.stub,.under{background:var(--p);border-radius:4px;padding:clamp(18px,3vw,30px)}
-.main dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 20px;margin:22px 0}
-.pass dt{font-size:14px;color:var(--m)}.pass dd{font-weight:800;font-size:clamp(18px,2.6vw,25px);line-height:1.15}
-.main h3{font-size:clamp(28px,4vw,42px)}
-.under{grid-column:2;grid-row:1;background:var(--k);color:var(--p);display:grid;align-content:center;gap:10px;font-weight:600}
-.under strong{font-size:26px;line-height:1.1;color:var(--y)}
-.stub{grid-column:2;grid-row:1;border-left:3px dashed var(--k);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;justify-content:space-between;gap:16px;z-index:1}
-.stub.fall{transition:transform .8s cubic-bezier(.5,0,.8,.5),opacity .2s .6s;transform:translate(180px,560px) rotate(38deg)!important;opacity:0;pointer-events:none}
-.bars{height:74px;background:repeating-linear-gradient(90deg,var(--k) 0 3px,#0000 3px 5px,var(--k) 5px 6px,#0000 6px 10px,var(--k) 10px 14px,#0000 14px 17px)}
-.links{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:28px;font-weight:600;font-size:19px}.links a{display:inline-flex;align-items:center;min-height:44px}.links a:hover{text-decoration-thickness:3px}
-@media(max-width:960px){.main dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.pass::before,.pass::after{right:auto;top:auto;bottom:206px}.pass::before{left:-14px}.pass::after{left:auto;right:-14px}.under,.stub{height:220px}.stub .bars{height:56px}.pass{grid-template-columns:minmax(0,1fr)}.under,.stub{grid-column:1;grid-row:2;min-height:220px}.stub{border-left:0;border-top:3px dashed var(--k)}.main dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-footer{background:var(--k);color:var(--p);padding:26px var(--gut)}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:center}footer a{min-height:44px;display:inline-flex;align-items:center}footer a:hover{color:var(--y)}
-</style>
 <section class="band" id="contact"><div class="in">
   <div class="sign"><b>D</b><h2 data-fr="Contact">Contact</h2></div>
 
@@ -223,7 +211,7 @@ footer{background:var(--k);color:var(--p);padding:26px var(--gut)}footer .in{dis
     <div class="main"><h3>Abdeck Ahmed</h3>
       <dl><div><dt data-fr="Disponible">Available</dt><dd data-fr="Été 2027">Summer 2027</dd></div><div><dt data-fr="Lieu">Location</dt><dd>Ottawa</dd></div><div><dt data-fr="Type">Type</dt><dd data-fr="Stage coop">Co-op</dd></div><div><dt data-fr="Programme">Program</dt><dd data-fr="Génie logiciel">Software Eng.</dd></div><div><dt data-fr="École">School</dt><dd>uOttawa</dd></div><div><dt data-fr="Langues">Languages</dt><dd data-fr="Anglais, français">English, French</dd></div></dl>
     </div>
-    <div class="under" aria-live="polite"><strong id="um"></strong><span id="ue">abdeckahmed1@gmail.com</span><button class="btn o" id="tape" style="color:inherit;border-color:currentColor" data-fr="Remettre le talon">Put the stub back</button></div>
+    <div class="under" aria-live="polite"><strong id="um">Here’s my email</strong><span id="ue">abdeckahmed1@gmail.com</span><button class="btn o" id="tape" style="color:inherit;border-color:currentColor" data-fr="Remettre le talon">Put the stub back</button></div>
     <div class="stub" id="stub"><div><dl><dt data-fr="Courriel">Email</dt><dd style="font-size:16px;letter-spacing:-.01em;overflow-wrap:anywhere">abdeckahmed1@gmail.com</dd></dl></div><div class="bars"></div><button class="btn" id="tear" data-fr="Arracher et copier">Tear and copy</button></div>
   </div>
   <div class="links"><a href="mailto:abdeckahmed1@gmail.com">abdeckahmed1@gmail.com</a><a href="https://www.linkedin.com/in/abdeck">linkedin.com/in/abdeck</a><a href="https://github.com/Abdeck">github.com/Abdeck</a></div>
@@ -291,31 +279,37 @@ const bags=[
 
 
 /* ---------- departures board ---------- */
-$('rows').innerHTML=board.map((b,i)=>`<a class="row" href="#${b.to}" data-i="${i}"><span class="f" data-w="10"></span><span class="f" data-w="1"></span><span class="f r" data-w="12"></span></a>`).join('');
-const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-function flip(el,txt,delay=0){
-  const w=+el.dataset.w; txt=txt.padEnd(w); el.setAttribute('aria-hidden','true');
-  if(!el.children.length)el.innerHTML='<i></i>'.repeat(w);
-  const run=el.run=(el.run||0)+1;
+if(!$('rows').children.length)$('rows').innerHTML=board.map((b,i)=>`<a class="row" href="#${b.to}" data-i="${i}">${[10,1,12].map((w,k)=>`<span class="f${k>1?' r':''}" aria-hidden="true">${'<i>\u00a0</i>'.repeat(w)}</span>`).join('')}</a>`).join('');
+/* One animation frame updates every moving letter together, about 20 times a second.
+   Writing them all at once means one repaint instead of one per letter. */
+const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ',moving=new Map;let flipping=0,lastFlip=0;
+function flip(el,txt,delay=0,spin=false){
+  const t0=performance.now()+delay;
   [...el.children].forEach((c,k)=>{
-    if(calm||c.textContent===txt[k]){c.textContent=txt[k];return}
-    let n=4+k%4+(Math.random()*4|0);
-    const step=()=>{if(el.run!==run)return;c.textContent=n-->0?AZ[Math.random()*26|0]:txt[k];if(n>=0)setTimeout(step,48)};
-    setTimeout(step,delay+k*24);
+    const node=c.firstChild,to=txt[k]&&txt[k]!==' '?txt[k]:'\u00a0';
+    if(calm||(node.data===to&&!moving.has(node)&&!(spin&&to!=='\u00a0'))){moving.delete(node);if(node.data!==to)node.data=to;return}
+    moving.set(node,{to,at:t0+k*22,n:3+k%4+(Math.random()*3|0)});
   });
+  if(moving.size&&!flipping)flipping=requestAnimationFrame(turn);
+}
+function turn(now){
+  if(now-lastFlip>45){lastFlip=now;
+    for(const[node,m]of moving){if(now<m.at)continue;if(m.n-->0)node.data=AZ[Math.random()*26|0];else{node.data=m.to;moving.delete(node)}}}
+  flipping=moving.size?requestAnimationFrame(turn):0;
 }
 const rows=[...document.querySelectorAll('.row')];
-function drawBoard(){rows.forEach((r,i)=>{const b=board[i],[n,g,s]=r.children;r.setAttribute('aria-label',t(b.n).toLowerCase()+', '+(L?'porte ':'gate ')+b.g);flip(n,t(b.n),i*90);flip(g,b.g,i*90);flip(s,t(b.r),i*90)})}
-rows.forEach((r,i)=>{r.onmouseenter=()=>flip(r.children[2],L?'ALLER PORTE '+board[i].g:'GO TO GATE '+board[i].g);r.onmouseleave=()=>flip(r.children[2],t(board[i].r))});
+function drawBoard(spin){rows.forEach((r,i)=>{const b=board[i],[n,g,s]=r.children;r.setAttribute('aria-label',t(b.n).toLowerCase()+', '+(L?'porte ':'gate ')+b.g);flip(n,t(b.n),i*70,spin);flip(g,b.g,i*70,spin);flip(s,t(b.r),i*70,spin)})}
+rows.forEach((r,i)=>{r.onpointerenter=e=>e.pointerType==='mouse'&&flip(r.children[2],L?'ALLER PORTE '+board[i].g:'GO TO GATE '+board[i].g);r.onpointerleave=e=>e.pointerType==='mouse'&&flip(r.children[2],t(board[i].r))});
 
 const now=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());const [h,m]=p.split(':');return h*60+ +m};
 const hm=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-function tick(){$('clock').textContent=hm(now())}
+function tick(){const v=hm(now());if($('clock').textContent!==v)$('clock').textContent=v}
 
 /* ---------- gates ---------- */
 let P=0;
 const top_='M0-60C7-53 9-42 9-30V-14L60 18V28L9 14 7 40 24 53V60L0 55-24 60V53L-7 40-9 14-60 28V18L-9-14V-30C-9-42-7-53 0-60z';
-$('apron').innerHTML=projects.map((p,i)=>`<button data-i="${i}" class="${p.soon?'soon':''}"><em>A${i+1}</em><svg viewBox="-66 -66 132 132" aria-hidden="true"><path d="M0-66V90" stroke="#ffc917" stroke-width="2"/><path class="x" d="${top_}" fill="#5f5e59" transform="translate(5 6)"/><path class="bd" d="${top_}"/><g class="x"><path d="M-5-48Q0-53 5-48L4-44H-4z" fill="#1d1d1b"/><path d="M0-60C7-53 9-42 9-30V-14L60 18V28L9 14 7 40 24 53V60L0 55z" fill="#000" opacity=".1"/><path d="M-32-4h7v12h-7zM25-4h7v12h-7z" fill="#1d1d1b"/></g></svg><span>${p.n}</span></button>`).join('');
+const drawn=$('info').children.length>0; // the published page already holds the English version
+if(!$('apron').children.length)$('apron').innerHTML=projects.map((p,i)=>`<button data-i="${i}" class="${p.soon?'soon':''}"><em>A${i+1}</em><svg viewBox="-66 -66 132 132" aria-hidden="true"><path d="M0-66V90" stroke="#ffc917" stroke-width="2"/><path class="x" d="${top_}" fill="#5f5e59" transform="translate(5 6)"/><path class="bd" d="${top_}"/><g class="x"><path d="M-5-48Q0-53 5-48L4-44H-4z" fill="#1d1d1b"/><path d="M0-60C7-53 9-42 9-30V-14L60 18V28L9 14 7 40 24 53V60L0 55z" fill="#000" opacity=".1"/><path d="M-32-4h7v12h-7zM25-4h7v12h-7z" fill="#1d1d1b"/></g></svg><span>${p.n}</span></button>`).join('');
 function gate(){
   const p=projects[P];[...$('apron').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===P));
   $('info').innerHTML=`<div><h3>${t(p.h)}</h3>${t(p.d).map(x=>`<p>${x}</p>`).join('')}<ul class="logos">${p.t.map(x=>`<li>${ic(x[0])}${x[1]}</li>`).join('')}</ul>${p.l.length?`<div class="acts">${p.l.map((l,i)=>`<a class="btn ${i?'o':''}" href="${l[0]}">${t(l[1])}</a>`).join('')}</div>`:''}</div><dl>${p.f.map(f=>`<dt>${t(f[0])}</dt><dd>${t(f[1])}</dd>`).join('')}</dl>`;
@@ -343,9 +337,9 @@ async function rip(){torn=1;$('stub').classList.add('fall');$('stub').inert=true
 $('tear').onclick=rip;
 $('tape').onclick=()=>{torn=0;$('stub').inert=false;$('stub').classList.remove('fall');$('stub').style.transform='';$('tear').focus()};
 {const s=$('stub');let x=0,d=0,m=0;
- s.onpointerdown=e=>{if(e.target.closest('button')||torn)return;d=1;x=e.clientX;m=0;s.setPointerCapture(e.pointerId)};
+ s.onpointerdown=e=>{if(e.target.closest('button')||torn)return;d=1;x=e.clientX;m=0;s.setPointerCapture(e.pointerId);s.classList.add('drag')};
  s.onpointermove=e=>{if(!d)return;m=clamp(e.clientX-x,-30,170);s.style.transform=`translateX(${m*.6}px) rotate(${m*.06}deg)`};
- s.onpointerup=s.onpointercancel=e=>{if(!d)return;d=0;if(m>80&&e.type==='pointerup')rip();else s.style.transform=''}}
+ s.onpointerup=s.onpointercancel=e=>{if(!d)return;d=0;s.classList.remove('drag');if(m>80&&e.type==='pointerup')rip();else s.style.transform=''}}
 
 /* ---------- menu and language ---------- */
 $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('on'));
@@ -359,7 +353,7 @@ document.querySelectorAll('section[id]').forEach(e=>spy.observe(e));
 $('yr').textContent=new Date().getFullYear();
 tick();setInterval(tick,15000);
 let saved=0;try{saved=+localStorage.getItem('lang')||0}catch{}
-setLang(saved);
+if(drawn&&!saved)drawBoard(true);else setLang(saved);
 }
 </script>
 </body>
