@@ -1,0 +1,42 @@
+model,size,cost,bought_on,platform,price,fees,sold_on
+Jordan 1 High Chicago,8,245,2025-02-15,StockX,313,37.56,2025-03-01
+Jordan 4 Bred,9.5,297,2025-02-26,StockX,365,43.8,2025-03-03
+Dunk Low Panda,11,135,2025-03-03,StockX,174,20.88,2025-03-13
+Dunk Low UNC,11,118,2025-03-15,StockX,133,15.96,2025-04-04
+New Balance 550 White Green,9,136,2025-03-19,eBay,176,17.6,2025-04-08
+Jordan 1 High Chicago,9.5,226,2025-03-31,stockx,290,34.8,2025-04-05
+Jordan 4 Bred,9.5,304,2025-04-11,eBay,388,38.8,2025-05-08
+Air Force 1 Triple White,12,132,2025-04-18,StockX,150,18.0,2025-04-26
+Dunk Low Panda,10,136,2025-04-23,eBay,196,19.6,2025-05-19
+New Balance 550 White Green,8.5,$148,2025-05-02,StockX,181,21.72,2025-05-29
+Jordan 1 High Chicago,11,251,2025-05-09,StockX,337,40.44,2025-06-05
+Jordan 1 High Chicago,11,251,2025-05-09,StockX,337,40.44,2025-06-05
+Dunk Low UNC,10.5,135,2025-05-19,eBay,176,17.6,2025-06-09
+Dunk Low Panda,10,105,2025-05-28,eBay,141,14.1,2025-06-01
+Dunk Low UNC,10,143,2025-06-03,eBay,207,20.7,2025-06-17
+Air Force 1 Triple White,9,117,2025-06-05,eBay,147,14.7,2025-06-14
+Jordan 1 High Chicago,11,235,2025-06-11,StockX,338,40.56,2025-06-16
+Air Force 1 Triple White,10,120,2025-06-15,Facebook,170,0,2025-07-15
+New Balance 550 White Green,10.5,136,2025-06-25,eBay,164,16.4,2025-07-05
+Dunk Low Panda,9,111,2025-06-29,StockX,126,15.12,2025-07-17
+Jordan 1 High Chicago,10,236,2025-07-10,StockX,288,34.56,2025-07-24
+Dunk Low UNC,9,135,2025-07-21,eBay,171,17.1,2025-08-12
+Jordan 4 Bred,11,294,2025-08-02,StockX,355,42.6,2025-08-20
+Jordan 3 White Cement,9.5,208,2025-08-14,StockX,233,27.96,2025-08-22
+Samba OG Black,8,128,2025-08-17,StockX,165,19.8,2025-09-06
+Samba OG Black,8,129,2025-08-20,StockX,144,17.28,2025-09-04
+New Balance 550 White Green,10.5,132,2025-08-24,eBay,142,14.2,2025-09-11
+Air Force 1 Triple White,10,125,2025-09-02,StockX,134,16.08,2025-09-15
+Air Force 1 Triple White,8,105,2025-09-08,StockX,155,18.6,2025-09-22
+New Balance 2002R Grey,10,131,2025-09-12,Facebook,188,0,2025-10-07
+New Balance 2002R Grey,9,153,2025-09-18,StockX,172,20.64,2025-10-08
+Samba OG Black,9.5,130,2025-09-28,eBay,182,18.2,2025-10-25
+Yeezy 350 Zebra,9.5,235,2025-10-03,StockX,295,35.4,2025-10-29
+Jordan 4 Bred,12,282,2025-10-05,StockX,381,45.72,2025-10-19
+Samba OG Black,8.5,113,2025-10-14,StockX,128,15.36,2025-10-23
+Yeezy 350 Zebra,8,240,2025-10-21,,,,
+Samba OG Black,8.5,95,2025-10-30,,,,
+Yeezy 350 Zebra,9,240,2025-11-07,,,,
+Samba OG Black,11,95,2025-11-15,,,,
+Jordan 3 White Cement,9,210,2025-11-24,,,,
+Jordan 1 High Chicago,9,221,2025-11-28,,,,

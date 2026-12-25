@@ -1,0 +1,504 @@
+{
+ "totals": {
+  "sold": 34,
+  "revenue": 7305.0,
+  "profit": 747.16,
+  "margin": 10.2
+ },
+ "platforms": [
+  {
+   "platform": "StockX",
+   "sold": 21,
+   "profit": 368.16,
+   "margin": 7.6
+  },
+  {
+   "platform": "eBay",
+   "sold": 11,
+   "profit": 272.0,
+   "margin": 13.0
+  },
+  {
+   "platform": "Facebook",
+   "sold": 2,
+   "profit": 107.0,
+   "margin": 29.9
+  }
+ ],
+ "months": [
+  {
+   "month": "2025-03",
+   "profit": 72.76
+  },
+  {
+   "month": "2025-04",
+   "profit": 50.64
+  },
+  {
+   "month": "2025-05",
+   "profit": 96.88
+  },
+  {
+   "month": "2025-06",
+   "profit": 211.9
+  },
+  {
+   "month": "2025-07",
+   "profit": 78.92
+  },
+  {
+   "month": "2025-08",
+   "profit": 34.34
+  },
+  {
+   "month": "2025-09",
+   "profit": 35.04
+  },
+  {
+   "month": "2025-10",
+   "profit": 166.68
+  }
+ ],
+ "pairs": [
+  {
+   "id": 40,
+   "model": "Jordan 1 High Chicago",
+   "size": 9.0,
+   "cost": 221.0,
+   "bought_on": "2025-11-28",
+   "platform": null,
+   "price": null,
+   "fees": null,
+   "sold_on": null
+  },
+  {
+   "id": 39,
+   "model": "Jordan 3 White Cement",
+   "size": 9.0,
+   "cost": 210.0,
+   "bought_on": "2025-11-24",
+   "platform": null,
+   "price": null,
+   "fees": null,
+   "sold_on": null
+  },
+  {
+   "id": 38,
+   "model": "Samba OG Black",
+   "size": 11.0,
+   "cost": 95.0,
+   "bought_on": "2025-11-15",
+   "platform": null,
+   "price": null,
+   "fees": null,
+   "sold_on": null
+  },
+  {
+   "id": 37,
+   "model": "Yeezy 350 Zebra",
+   "size": 9.0,
+   "cost": 240.0,
+   "bought_on": "2025-11-07",
+   "platform": null,
+   "price": null,
+   "fees": null,
+   "sold_on": null
+  },
+  {
+   "id": 36,
+   "model": "Samba OG Black",
+   "size": 8.5,
+   "cost": 95.0,
+   "bought_on": "2025-10-30",
+   "platform": null,
+   "price": null,
+   "fees": null,
+   "sold_on": null
+  },
+  {
+   "id": 35,
+   "model": "Yeezy 350 Zebra",
+   "size": 8.0,
+   "cost": 240.0,
+   "bought_on": "2025-10-21",
+   "platform": null,
+   "price": null,
+   "fees": null,
+   "sold_on": null
+  },
+  {
+   "id": 34,
+   "model": "Samba OG Black",
+   "size": 8.5,
+   "cost": 113.0,
+   "bought_on": "2025-10-14",
+   "platform": "StockX",
+   "price": 128.0,
+   "fees": 15.36,
+   "sold_on": "2025-10-23"
+  },
+  {
+   "id": 33,
+   "model": "Jordan 4 Bred",
+   "size": 12.0,
+   "cost": 282.0,
+   "bought_on": "2025-10-05",
+   "platform": "StockX",
+   "price": 381.0,
+   "fees": 45.72,
+   "sold_on": "2025-10-19"
+  },
+  {
+   "id": 32,
+   "model": "Yeezy 350 Zebra",
+   "size": 9.5,
+   "cost": 235.0,
+   "bought_on": "2025-10-03",
+   "platform": "StockX",
+   "price": 295.0,
+   "fees": 35.4,
+   "sold_on": "2025-10-29"
+  },
+  {
+   "id": 31,
+   "model": "Samba OG Black",
+   "size": 9.5,
+   "cost": 130.0,
+   "bought_on": "2025-09-28",
+   "platform": "eBay",
+   "price": 182.0,
+   "fees": 18.2,
+   "sold_on": "2025-10-25"
+  },
+  {
+   "id": 30,
+   "model": "New Balance 2002R Grey",
+   "size": 9.0,
+   "cost": 153.0,
+   "bought_on": "2025-09-18",
+   "platform": "StockX",
+   "price": 172.0,
+   "fees": 20.64,
+   "sold_on": "2025-10-08"
+  },
+  {
+   "id": 29,
+   "model": "New Balance 2002R Grey",
+   "size": 10.0,
+   "cost": 131.0,
+   "bought_on": "2025-09-12",
+   "platform": "Facebook",
+   "price": 188.0,
+   "fees": 0.0,
+   "sold_on": "2025-10-07"
+  },
+  {
+   "id": 28,
+   "model": "Air Force 1 Triple White",
+   "size": 8.0,
+   "cost": 105.0,
+   "bought_on": "2025-09-08",
+   "platform": "StockX",
+   "price": 155.0,
+   "fees": 18.6,
+   "sold_on": "2025-09-22"
+  },
+  {
+   "id": 27,
+   "model": "Air Force 1 Triple White",
+   "size": 10.0,
+   "cost": 125.0,
+   "bought_on": "2025-09-02",
+   "platform": "StockX",
+   "price": 134.0,
+   "fees": 16.08,
+   "sold_on": "2025-09-15"
+  },
+  {
+   "id": 26,
+   "model": "New Balance 550 White Green",
+   "size": 10.5,
+   "cost": 132.0,
+   "bought_on": "2025-08-24",
+   "platform": "eBay",
+   "price": 142.0,
+   "fees": 14.2,
+   "sold_on": "2025-09-11"
+  },
+  {
+   "id": 25,
+   "model": "Samba OG Black",
+   "size": 8.0,
+   "cost": 129.0,
+   "bought_on": "2025-08-20",
+   "platform": "StockX",
+   "price": 144.0,
+   "fees": 17.28,
+   "sold_on": "2025-09-04"
+  },
+  {
+   "id": 24,
+   "model": "Samba OG Black",
+   "size": 8.0,
+   "cost": 128.0,
+   "bought_on": "2025-08-17",
+   "platform": "StockX",
+   "price": 165.0,
+   "fees": 19.8,
+   "sold_on": "2025-09-06"
+  },
+  {
+   "id": 23,
+   "model": "Jordan 3 White Cement",
+   "size": 9.5,
+   "cost": 208.0,
+   "bought_on": "2025-08-14",
+   "platform": "StockX",
+   "price": 233.0,
+   "fees": 27.96,
+   "sold_on": "2025-08-22"
+  },
+  {
+   "id": 22,
+   "model": "Jordan 4 Bred",
+   "size": 11.0,
+   "cost": 294.0,
+   "bought_on": "2025-08-02",
+   "platform": "StockX",
+   "price": 355.0,
+   "fees": 42.6,
+   "sold_on": "2025-08-20"
+  },
+  {
+   "id": 21,
+   "model": "Dunk Low UNC",
+   "size": 9.0,
+   "cost": 135.0,
+   "bought_on": "2025-07-21",
+   "platform": "eBay",
+   "price": 171.0,
+   "fees": 17.1,
+   "sold_on": "2025-08-12"
+  },
+  {
+   "id": 20,
+   "model": "Jordan 1 High Chicago",
+   "size": 10.0,
+   "cost": 236.0,
+   "bought_on": "2025-07-10",
+   "platform": "StockX",
+   "price": 288.0,
+   "fees": 34.56,
+   "sold_on": "2025-07-24"
+  },
+  {
+   "id": 19,
+   "model": "Dunk Low Panda",
+   "size": 9.0,
+   "cost": 111.0,
+   "bought_on": "2025-06-29",
+   "platform": "StockX",
+   "price": 126.0,
+   "fees": 15.12,
+   "sold_on": "2025-07-17"
+  },
+  {
+   "id": 18,
+   "model": "New Balance 550 White Green",
+   "size": 10.5,
+   "cost": 136.0,
+   "bought_on": "2025-06-25",
+   "platform": "eBay",
+   "price": 164.0,
+   "fees": 16.4,
+   "sold_on": "2025-07-05"
+  },
+  {
+   "id": 17,
+   "model": "Air Force 1 Triple White",
+   "size": 10.0,
+   "cost": 120.0,
+   "bought_on": "2025-06-15",
+   "platform": "Facebook",
+   "price": 170.0,
+   "fees": 0.0,
+   "sold_on": "2025-07-15"
+  },
+  {
+   "id": 16,
+   "model": "Jordan 1 High Chicago",
+   "size": 11.0,
+   "cost": 235.0,
+   "bought_on": "2025-06-11",
+   "platform": "StockX",
+   "price": 338.0,
+   "fees": 40.56,
+   "sold_on": "2025-06-16"
+  },
+  {
+   "id": 15,
+   "model": "Air Force 1 Triple White",
+   "size": 9.0,
+   "cost": 117.0,
+   "bought_on": "2025-06-05",
+   "platform": "eBay",
+   "price": 147.0,
+   "fees": 14.7,
+   "sold_on": "2025-06-14"
+  },
+  {
+   "id": 14,
+   "model": "Dunk Low UNC",
+   "size": 10.0,
+   "cost": 143.0,
+   "bought_on": "2025-06-03",
+   "platform": "eBay",
+   "price": 207.0,
+   "fees": 20.7,
+   "sold_on": "2025-06-17"
+  },
+  {
+   "id": 13,
+   "model": "Dunk Low Panda",
+   "size": 10.0,
+   "cost": 105.0,
+   "bought_on": "2025-05-28",
+   "platform": "eBay",
+   "price": 141.0,
+   "fees": 14.1,
+   "sold_on": "2025-06-01"
+  },
+  {
+   "id": 12,
+   "model": "Dunk Low UNC",
+   "size": 10.5,
+   "cost": 135.0,
+   "bought_on": "2025-05-19",
+   "platform": "eBay",
+   "price": 176.0,
+   "fees": 17.6,
+   "sold_on": "2025-06-09"
+  },
+  {
+   "id": 11,
+   "model": "Jordan 1 High Chicago",
+   "size": 11.0,
+   "cost": 251.0,
+   "bought_on": "2025-05-09",
+   "platform": "StockX",
+   "price": 337.0,
+   "fees": 40.44,
+   "sold_on": "2025-06-05"
+  },
+  {
+   "id": 10,
+   "model": "New Balance 550 White Green",
+   "size": 8.5,
+   "cost": 148.0,
+   "bought_on": "2025-05-02",
+   "platform": "StockX",
+   "price": 181.0,
+   "fees": 21.72,
+   "sold_on": "2025-05-29"
+  },
+  {
+   "id": 9,
+   "model": "Dunk Low Panda",
+   "size": 10.0,
+   "cost": 136.0,
+   "bought_on": "2025-04-23",
+   "platform": "eBay",
+   "price": 196.0,
+   "fees": 19.6,
+   "sold_on": "2025-05-19"
+  },
+  {
+   "id": 8,
+   "model": "Air Force 1 Triple White",
+   "size": 12.0,
+   "cost": 132.0,
+   "bought_on": "2025-04-18",
+   "platform": "StockX",
+   "price": 150.0,
+   "fees": 18.0,
+   "sold_on": "2025-04-26"
+  },
+  {
+   "id": 7,
+   "model": "Jordan 4 Bred",
+   "size": 9.5,
+   "cost": 304.0,
+   "bought_on": "2025-04-11",
+   "platform": "eBay",
+   "price": 388.0,
+   "fees": 38.8,
+   "sold_on": "2025-05-08"
+  },
+  {
+   "id": 6,
+   "model": "Jordan 1 High Chicago",
+   "size": 9.5,
+   "cost": 226.0,
+   "bought_on": "2025-03-31",
+   "platform": "StockX",
+   "price": 290.0,
+   "fees": 34.8,
+   "sold_on": "2025-04-05"
+  },
+  {
+   "id": 5,
+   "model": "New Balance 550 White Green",
+   "size": 9.0,
+   "cost": 136.0,
+   "bought_on": "2025-03-19",
+   "platform": "eBay",
+   "price": 176.0,
+   "fees": 17.6,
+   "sold_on": "2025-04-08"
+  },
+  {
+   "id": 4,
+   "model": "Dunk Low UNC",
+   "size": 11.0,
+   "cost": 118.0,
+   "bought_on": "2025-03-15",
+   "platform": "StockX",
+   "price": 133.0,
+   "fees": 15.96,
+   "sold_on": "2025-04-04"
+  },
+  {
+   "id": 3,
+   "model": "Dunk Low Panda",
+   "size": 11.0,
+   "cost": 135.0,
+   "bought_on": "2025-03-03",
+   "platform": "StockX",
+   "price": 174.0,
+   "fees": 20.88,
+   "sold_on": "2025-03-13"
+  },
+  {
+   "id": 2,
+   "model": "Jordan 4 Bred",
+   "size": 9.5,
+   "cost": 297.0,
+   "bought_on": "2025-02-26",
+   "platform": "StockX",
+   "price": 365.0,
+   "fees": 43.8,
+   "sold_on": "2025-03-03"
+  },
+  {
+   "id": 1,
+   "model": "Jordan 1 High Chicago",
+   "size": 8.0,
+   "cost": 245.0,
+   "bought_on": "2025-02-15",
+   "platform": "StockX",
+   "price": 313.0,
+   "fees": 37.56,
+   "sold_on": "2025-03-01"
+  }
+ ]
+}

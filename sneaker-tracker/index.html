@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sneaker tracker, Abdeck Ahmed</title>
+<meta name="description" content="Inventory and profit tracker for a sneaker resale business. Python, SQLite, pandas and JavaScript.">
+<link rel="icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:Overpass;font-weight:400;font-display:swap;src:url(/fonts/overpass-400.woff2) format('woff2')}
+@font-face{font-family:Overpass;font-weight:600;font-display:swap;src:url(/fonts/overpass-600.woff2) format('woff2')}
+@font-face{font-family:Overpass;font-weight:800;font-display:swap;src:url(/fonts/overpass-800.woff2) format('woff2')}
+:root{--k:#1b1a17;--p:#fbf9f2;--y:#ffc72c;--m:#5f5c53;--line:#d9d4c5}
+*{box-sizing:border-box;margin:0}
+body{font:400 17px/1.5 Overpass,Arial,sans-serif;background:var(--p);color:var(--k);padding:0 max(5vw,16px) 64px}
+main,header{max-width:1000px;margin:auto}
+header{padding:12px 0}header a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #0a62c9;outline-offset:2px}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.05;margin:12px 0}
+h2{font-size:24px;margin:44px 0 12px}
+.note{display:inline-block;background:var(--y);padding:6px 12px 3px;font-weight:600}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);border-block:3px solid var(--k);margin-top:28px}
+.totals div{padding:16px 12px 10px 0}.totals b{display:block;font-size:clamp(24px,5vw,44px);line-height:1.1}
+.totals span{color:var(--m)}
+.bar{display:grid;grid-template-columns:80px 1fr 80px;gap:12px;align-items:center;padding:4px 0}
+.bar i{height:22px;background:var(--k);min-width:2px}.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+button{font:inherit;font-weight:600;color:inherit;min-height:44px;padding:4px 14px 2px;border:2px solid var(--k);border-radius:3px;background:none;cursor:pointer}
+button:hover,.tools [aria-pressed=true]{background:var(--k);color:var(--p)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 14px 7px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+th button{border:0;padding:0;min-height:44px}th button:hover{background:none;color:inherit;text-decoration:underline}
+th[aria-sort=ascending] button::after{content:" (low to high)";font-weight:400}th[aria-sort=descending] button::after{content:" (high to low)";font-weight:400}
+.n{text-align:right}.n:last-child{padding-right:0}.loss{color:#a8201a}
+</style>
+</head>
+<body>
+<header><a href="/#projects">Back to abdeck.github.io</a></header>
+<main>
+  <h1>Sneaker tracker</h1>
+  <p class="note">Sample data, not my real sales</p>
+  <div class="totals" id="totals"></div>
+  <h2>Profit by month</h2>
+  <div id="months"></div>
+  <h2>Pairs</h2>
+  <div class="tools" id="filters"></div>
+  <div class="scroll"><table><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></div>
+  <p style="margin-top:28px"><a href="https://github.com/Abdeck/abdeck.github.io/tree/main/sneaker-tracker">See the code</a></p>
+</main>
+<script>
+// tracker.py writes data.json. This script only displays it.
+const money = n => n == null ? '' : n.toLocaleString('en-CA', {style: 'currency', currency: 'CAD', currencyDisplay: 'narrowSymbol'});
+const byId = id => document.getElementById(id);
+const columns = [['model', 'Model'], ['size', 'Size'], ['platform', 'Sold on'], ['cost', 'Cost'], ['price', 'Price'], ['profit', 'Profit']];
+let pairs = [], platform = 'All', sortBy = 'profit', descending = true;
+
+function make(tag, text, className) {
+  const el = document.createElement(tag);
+  el.textContent = text;            // textContent never runs HTML hidden in the data
+  if (className) el.className = className;
+  return el;
+}
+
+function drawTable() {
+  const visible = pairs.filter(p => platform === 'All' || (platform === 'In stock' ? !p.sold_on : p.platform === platform));
+  visible.sort((a, b) => {
+    const x = a[sortBy], y = b[sortBy];
+    if (x == null || y == null) return (x == null) - (y == null);   // unsold pairs go last
+    const order = typeof x === 'string' ? x.localeCompare(y) : x - y;
+    return descending ? -order : order;
+  });
+  byId('rows').replaceChildren(...visible.map(p => {
+    const row = document.createElement('tr');
+    row.append(make('td', p.model), make('td', p.size), make('td', p.platform || 'In stock'),
+      make('td', money(p.cost), 'n'), make('td', money(p.price), 'n'), make('td', money(p.profit), p.profit < 0 ? 'n loss' : 'n'));
+    return row;
+  }));
+  byId('head').replaceChildren(...columns.map(([key, label], i) => {
+    const th = make('th', '', i > 2 ? 'n' : ''), button = make('button', label);
+    if (key === sortBy) th.setAttribute('aria-sort', descending ? 'descending' : 'ascending');
+    button.onclick = () => { descending = key === sortBy ? !descending : i > 2; sortBy = key; drawTable(); byId('head').children[i].firstChild.focus(); };
+    th.append(button);
+    return th;
+  }));
+}
+
+function drawFilters(names) {
+  byId('filters').replaceChildren(...names.map(name => {
+    const button = make('button', name);
+    button.setAttribute('aria-pressed', name === platform);
+    button.onclick = () => {
+      platform = name;
+      for (const b of byId('filters').children) b.setAttribute('aria-pressed', b === button);
+      drawTable();
+    };
+    return button;
+  }));
+}
+
+async function start() {
+  const data = await (await fetch('data.json')).json();
+  pairs = data.pairs.map(p => ({...p, profit: p.sold_on ? p.price - p.fees - p.cost : null}));
+  for (const [value, label] of [[data.totals.sold, 'pairs sold'], [money(data.totals.profit), 'profit'], [data.totals.margin + '%', 'margin']]) {
+    const box = make('div', '');
+    box.append(make('b', value), make('span', label));
+    byId('totals').append(box);
+  }
+  const most = Math.max(...data.months.map(m => Math.abs(m.profit)));
+  for (const m of data.months) {
+    const row = make('div', '', 'bar'), track = make('div', ''), bar = make('i', '');
+    bar.style.cssText = `display:block;width:${Math.abs(m.profit) / most * 100}%;${m.profit < 0 ? 'background:#a8201a' : ''}`;
+    track.append(bar);
+    row.append(make('span', new Date(m.month + '-15').toLocaleDateString('en-CA', {month: 'short', year: '2-digit'})), track, make('b', money(m.profit)));
+    byId('months').append(row);
+  }
+  drawFilters(['All', ...data.platforms.map(p => p.platform), 'In stock']);
+  drawTable();
+}
+start().catch(() => { byId('totals').textContent = 'The data didn’t load. Refresh the page to try again.'; });
+</script>
+</body>
+</html>
