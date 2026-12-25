@@ -39,7 +39,7 @@ def test_import_cleans_messy_rows(db, tmp_path):
     f = tmp_path / "messy.csv"
     row = " Dunk Low ,9,$100,2025-03-01,stockx,\"$1,200\",,2025-03-09\n"
     f.write_text("model,size,cost,bought_on,platform,price,fees,sold_on\n" + row + row + "Samba,8,90,2025-04-01,,,,\n")
-    assert t.import_csv(db, f) == 2  # the repeated row is dropped
+    assert t.import_csv(db, f) == 2  # same row twice, only one should stay
     a, b = db.execute("SELECT * FROM pairs ORDER BY id").fetchall()
     assert (a["model"], a["platform"], a["price"], a["fees"]) == ("Dunk Low", "StockX", 1200, 0)
     assert b["sold_on"] is None and b["price"] is None

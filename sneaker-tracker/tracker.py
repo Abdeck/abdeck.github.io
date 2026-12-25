@@ -1,10 +1,12 @@
-"""Sneaker inventory and profit tracker.
+"""
+sneaker tracker
+keeps track of what i bought, what sold and how much i made
 
-    python tracker.py import sample_sales.csv     load a spreadsheet of pairs
-    python tracker.py add "Jordan 4 Bred" 10 285  log a pair I bought
-    python tracker.py sell 12 StockX 340 34       log a sale (id, platform, price, fees)
-    python tracker.py report                      print profit and margins
-    python tracker.py export                      write data.json for the web page
+    python tracker.py import sample_sales.csv     load a spreadsheet
+    python tracker.py add "Jordan 4 Bred" 10 285  bought a pair
+    python tracker.py sell 12 StockX 340 34       sold pair 12 (platform, price, fees)
+    python tracker.py report                      see the profit
+    python tracker.py export                      make data.json for the web page
 """
 import argparse
 import json
@@ -20,14 +22,14 @@ CREATE TABLE IF NOT EXISTS pairs (
     size      REAL NOT NULL,
     cost      REAL NOT NULL CHECK (cost >= 0),
     bought_on TEXT NOT NULL,
-    platform  TEXT,              -- these four stay empty until the pair sells
+    platform  TEXT,              -- everything from here is empty until it sells
     price     REAL,
     fees      REAL,
     sold_on   TEXT
 )"""
 
-# Profit = what the buyer paid, minus platform fees, minus what I paid.
-# Margin = profit as a percentage of the sale price.
+# profit = sale price - fees - what i paid
+# margin = profit / sale price, as a %
 TOTALS = """
 SELECT COUNT(*)                                                    AS sold,
        ROUND(SUM(price), 2)                                        AS revenue,
@@ -48,13 +50,13 @@ COLUMNS = ["model", "size", "cost", "bought_on", "platform", "price", "fees", "s
 
 def connect(path="sneakers.db"):
     db = sqlite3.connect(path)
-    db.row_factory = sqlite3.Row  # lets me write row["profit"] instead of row[2]
+    db.row_factory = sqlite3.Row  # so i can do row["profit"] instead of row[2]
     db.execute(TABLE)
     return db
 
 
 def add_pair(db, model, size, cost, bought_on=None):
-    # The ? marks keep user input separate from the SQL, which prevents SQL injection.
+    # use ? and not an f-string, or a weird name could mess with the sql (sql injection)
     with db:
         cur = db.execute(
             "INSERT INTO pairs (model, size, cost, bought_on) VALUES (?, ?, ?, ?)",
@@ -75,7 +77,7 @@ def sell_pair(db, pair_id, platform, price, fees=0, sold_on=None):
 
 
 def clean(df):
-    """Fix the usual spreadsheet mess: extra spaces, $ signs, mixed capitals, repeated rows."""
+    """cleans up a messy spreadsheet: spaces, $ signs, "stockx" vs "StockX", repeated rows"""
     df = df.copy()
     df["model"] = df["model"].str.strip()
     df["platform"] = df["platform"].str.strip().replace(
@@ -92,7 +94,7 @@ def clean(df):
 
 def import_csv(db, path):
     df = clean(pd.read_csv(path, dtype=str))
-    rows = df.astype(object).where(df.notna(), None)  # SQLite wants None, not NaN
+    rows = df.astype(object).where(df.notna(), None)  # sqlite wants None, pandas gives NaN
     with db:
         db.executemany(
             f"INSERT INTO pairs ({', '.join(COLUMNS)}) VALUES ({', '.join('?' * len(COLUMNS))})",
@@ -102,7 +104,7 @@ def import_csv(db, path):
 
 
 def by_month(db):
-    """Profit per month, using pandas."""
+    """profit for each month"""
     df = pd.read_sql("SELECT * FROM pairs WHERE sold_on IS NOT NULL", db)
     df["profit"] = df["price"] - df["fees"] - df["cost"]
     df["month"] = df["sold_on"].str[:7]

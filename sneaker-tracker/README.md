@@ -1,26 +1,38 @@
-# Sneaker tracker
+# sneaker tracker
 
-Inventory and profit tracker for a sneaker resale business. I made the first version in October 2025 while I was reselling. This is a rebuild from December 2026, built with help from AI (Claude).
+Keeps track of the sneakers I buy and resell, and tells me if I'm actually making money.
 
-Demo: https://abdeck.github.io/sneaker-tracker/ (sample data, not my real sales)
+I made the first one in October 2025 when I was reselling. This is a rebuild from December 2026, and I used AI (Claude) to help build it.
 
-## Run it
+You can try it here: https://abdeck.github.io/sneaker-tracker/ (the sales are made up, not my real ones)
+
+## running it
 
 ```
 pip install -r requirements.txt
 python tracker.py import sample_sales.csv
 python tracker.py report
+```
+
+To see the web page on your computer:
+
+```
 python tracker.py export
 python -m http.server
 ```
 
-Tests: `python -m pytest`
+then go to http://localhost:8000
 
-## How it works
+## how it works
 
-- **SQLite** stores one row per pair. The sale columns stay empty until the pair sells.
-- **SQL** calculates profit and margin, in total and per platform.
-- **pandas** cleans imported spreadsheets (extra spaces, dollar signs, repeated rows) and adds up profit by month.
-- **JavaScript** on the web page reads `data.json`, then filters and sorts the pairs.
+Every pair is one row in a SQLite database. If it hasn't sold yet, the sale part is just empty.
 
-Profit is the sale price minus platform fees minus what the pair cost. Margin is profit divided by sale price.
+Profit is what it sold for, minus the platform's fees, minus what I paid. Margin is profit divided by the sale price. SQL does that math, overall and for each platform.
+
+Spreadsheets are usually messy, so pandas cleans them up on the way in (random spaces, dollar signs, the same row twice). It also adds up the profit for each month.
+
+The web page is plain JavaScript. It reads `data.json` and lets you filter and sort the pairs.
+
+## tests
+
+There's 7, run them with `python -m pytest`

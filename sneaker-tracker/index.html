@@ -50,7 +50,7 @@ th[aria-sort=ascending] button::after{content:" (low to high)";font-weight:400}t
   <p style="margin-top:28px"><a href="https://github.com/Abdeck/abdeck.github.io/tree/main/sneaker-tracker">See the code</a></p>
 </main>
 <script>
-// tracker.py writes data.json. This script only displays it.
+// all the numbers come from data.json, tracker.py makes it
 const money = n => n == null ? '' : n.toLocaleString('en-CA', {style: 'currency', currency: 'CAD', currencyDisplay: 'narrowSymbol'});
 const byId = id => document.getElementById(id);
 const columns = [['model', 'Model'], ['size', 'Size'], ['platform', 'Sold on'], ['cost', 'Cost'], ['price', 'Price'], ['profit', 'Profit']];
@@ -58,7 +58,7 @@ let pairs = [], platform = 'All', sortBy = 'profit', descending = true;
 
 function make(tag, text, className) {
   const el = document.createElement(tag);
-  el.textContent = text;            // textContent never runs HTML hidden in the data
+  el.textContent = text;            // not innerHTML, so nothing in the data can run as code
   if (className) el.className = className;
   return el;
 }
@@ -67,7 +67,7 @@ function drawTable() {
   const visible = pairs.filter(p => platform === 'All' || (platform === 'In stock' ? !p.sold_on : p.platform === platform));
   visible.sort((a, b) => {
     const x = a[sortBy], y = b[sortBy];
-    if (x == null || y == null) return (x == null) - (y == null);   // unsold pairs go last
+    if (x == null || y == null) return (x == null) - (y == null);   // not sold yet, goes at the bottom
     const order = typeof x === 'string' ? x.localeCompare(y) : x - y;
     return descending ? -order : order;
   });

@@ -2,11 +2,11 @@
 
 My portfolio: https://abdeck.github.io
 
-One page of plain HTML, CSS and JavaScript, in English and French. There is no build step, so opening `index.html` in a browser runs it.
+It's one page of plain HTML, CSS and JavaScript, in English and French. Nothing to install, just open `index.html`.
 
-- `index.html`: the whole site. Projects, jobs and skills are the arrays in the script. The English version is also written straight into the HTML so the page shows up instantly, so change text in both places.
-- `fonts/`: Overpass and Overpass Mono (SIL Open Font License).
-- `sneaker-tracker/`: the sneaker tracker project, with its own README.
-- `404.html`: shown for links that don't exist.
+- `index.html` is the whole site. Projects, jobs and skills are lists in the script. The English text is also in the HTML so the page loads faster, so if you change something, change it in both spots
+- `sneaker-tracker/` is one of my projects, it has its own README
+- `fonts/` is Overpass and Overpass Mono (SIL Open Font License)
+- `404.html` is for broken links
 
-Brand icons come from [Simple Icons](https://simpleicons.org).
+Logos are from [Simple Icons](https://simpleicons.org)
